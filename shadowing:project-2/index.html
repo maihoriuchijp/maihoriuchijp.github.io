@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Listening & Shadowing Practice</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Shadowing" />
+  <meta name="theme-color" content="#428fdc" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <style>
+    /* GitLab Design System (Pajamas) Inspired CSS Tokens - 100% Offline Ready */
+    :root {
+      --gl-blue-500: #428fdc;
+      --gl-blue-600: #1f75cb;
+      --gl-blue-50: #e9f3fc;
+      --gl-gray-50: #f9f9fb;
+      --gl-gray-100: #ececef;
+      --gl-gray-200: #dcdcde;
+      --gl-gray-400: #89888d;
+      --gl-gray-700: #4c4b51;
+      --gl-gray-900: #1f1e24;
+      --gl-green-500: #108548;
+      --gl-green-50: #ecf4ee;
+      --gl-red-500: #dd2b0e;
+      --gl-purple-500: #694cc0;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--gl-gray-50);
+      color: var(--gl-gray-900);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans JP", Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header & Voice Controls */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--gl-gray-200);
+      padding: 10px 14px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--gl-gray-900);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-offline {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--gl-green-50);
+      color: var(--gl-green-500);
+      border: 1px solid #c3e6cb;
+    }
+
+    .progress-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gl-gray-700);
+      background: var(--gl-gray-100);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .voice-selectors {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .select-group label {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--gl-gray-700);
+    }
+
+    select {
+      width: 100%;
+      font-size: 12px;
+      padding: 5px 8px;
+      border: 1px solid var(--gl-gray-200);
+      border-radius: 6px;
+      background-color: #ffffff;
+      color: var(--gl-gray-900);
+      outline: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234c4b51' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 6px center;
+      background-size: 12px;
+      padding-right: 22px;
+    }
+
+    select:focus {
+      border-color: var(--gl-blue-600);
+      box-shadow: 0 0 0 2px rgba(31, 117, 203, 0.2);
+    }
+
+    /* Main Scrollable List */
+    main {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 12px 24px 12px;
+      scroll-behavior: smooth;
+    }
+
+    .phrase-card {
+      background: #ffffff;
+      border: 1px solid var(--gl-gray-200);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 8px;
+      position: relative;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .phrase-card.active {
+      border: 2px solid var(--gl-blue-600);
+      background-color: var(--gl-blue-50);
+      box-shadow: 0 2px 8px rgba(31, 117, 203, 0.12);
+    }
+
+    .phrase-card.mastered {
+      opacity: 0.48;
+      background-color: var(--gl-gray-100);
+    }
+
+    .phrase-card.mastered .jp-text,
+    .phrase-card.mastered .en-text {
+      text-decoration: line-through;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .jp-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gl-gray-900);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .check-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--gl-gray-200);
+      background: #ffffff;
+      color: var(--gl-gray-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn.checked {
+      background: var(--gl-green-500);
+      border-color: var(--gl-green-500);
+      color: #ffffff;
+    }
+
+    .en-container {
+      position: relative;
+      padding-top: 6px;
+      border-top: 1px dashed var(--gl-gray-200);
+      min-height: 28px;
+      display: flex;
+      align-items: center;
+    }
+
+    .en-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--gl-blue-600);
+      line-height: 1.45;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+      width: 100%;
+    }
+
+    .en-text.blurred {
+      filter: blur(6px);
+      user-select: none;
+      opacity: 0.55;
+    }
+
+    .brain-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gl-purple-500);
+      pointer-events: none;
+      animation: pulseBrain 1s infinite ease-in-out;
+    }
+
+    @keyframes pulseBrain {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    /* Sticky Bottom Control Bar */
+    footer {
+      background: #ffffff;
+      border-top: 1px solid var(--gl-gray-200);
+      padding: 10px 14px calc(10px + var(--safe-bottom)) 14px;
+      flex-shrink: 0;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.04);
+      z-index: 20;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gl-gray-700);
+    }
+
+    .status-indicator {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gl-gray-400);
+    }
+
+    .dot.jp { background: var(--gl-green-500); }
+    .dot.think { background: var(--gl-purple-500); animation: pulseBrain 0.8s infinite; }
+    .dot.en { background: var(--gl-blue-600); }
+
+    .controls-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 46px;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--gl-blue-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary.playing {
+      background-color: var(--gl-red-500);
+    }
+
+    .btn-secondary {
+      height: 46px;
+      padding: 0 12px;
+      border: 1px solid var(--gl-gray-200);
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--gl-gray-700);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-secondary:active {
+      background: var(--gl-gray-100);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-top">
+      <div class="app-title">
+        <span>🎧 Shadowing Loop</span>
+        <span class="badge-offline" id="offlineBadge">OFFLINE READY</span>
+      </div>
+      <div class="progress-pill" id="progressPill">完了: 0 / 0</div>
+    </div>
+    <div class="voice-selectors">
+      <div class="select-group">
+        <label for="jpVoiceSelect">🇯🇵 日本語の声</label>
+        <select id="jpVoiceSelect"></select>
+      </div>
+      <div class="select-group">
+        <label for="enVoiceSelect">🇺🇸 英語の声</label>
+        <select id="enVoiceSelect"></select>
+      </div>
+    </div>
+  </header>
+
+  <main id="phraseList"></main>
+
+  <footer>
+    <div class="status-bar">
+      <div class="status-indicator">
+        <span class="dot" id="statusDot"></span>
+        <span id="statusText">待機中（タップで開始）</span>
+      </div>
+      <span id="indexText">1 / 38</span>
+    </div>
+    <div class="controls-row">
+      <button class="btn-primary" id="playPauseBtn">▶ 再生スタート</button>
+      <button class="btn-secondary" id="resetBtn" title="チェックを全てリセット">リセット</button>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. Register Service Worker for Offline PWA
+    // ==========================================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch((err) => {
+          console.warn('SW registration failed:', err);
+        });
+      });
+    }
+
+    // ==========================================
+    // 2. Colloquial English & Japanese Dataset
+    // ==========================================
+    const PHRASES = [
+      { id: 1, jp: "返信遅くなってしまってごめん。", en: "Sorry for the late reply!" },
+      { id: 2, jp: "26歳になってます、ありがとう。ついにアラサー領域突入。", en: "I'm turning 26 now, thanks! I've officially entered my late 20s." },
+      { id: 3, jp: "デンマークとっても楽しかった。個人的にはスウェーデンもとっても良かった。", en: "Denmark was amazing, and personally, I loved Sweden too." },
+      { id: 4, jp: "シナモンロールはお土産にいくつか買って、まだ冷凍で取っておいている。", en: "I bought a few cinnamon rolls as souvenirs and still have them stowed away in the freezer." },
+      { id: 5, jp: "フィンランド暮らしは順調？春が来たかな？", en: "Is life in Finland going well? Have you guys felt like spring has arrived yet?" },
+      { id: 6, jp: "アラサー領域へようこそ。素敵な旅になったようでよかったね。", en: "Welcome to your late 20s! I'm so glad you had such a wonderful trip." },
+      { id: 7, jp: "シナモンロールも持って帰ってからの冷凍すごい。", en: "Freezing cinnamon rolls after bringing them all the way home is epic." },
+      { id: 8, jp: "そうだね、おおむね順調かな？最近景色は春らしくなったけど、気温はまだまだ寒いよ。", en: "Yeah, things are going fairly smoothly overall. The scenery looks more like spring lately, but the temperatures are still pretty chilly." },
+      { id: 9, jp: "朝の一瞬だけ息吐いたりとか一番感じる変化は日照時間かな。", en: "The biggest change is definitely the daylight hours—you can still see your breath for a second in the morning." },
+      { id: 10, jp: "どんどん日が伸びててびっくり。", en: "I'm amazed at how the days keep stretching out!" },
+      { id: 11, jp: "そういえば今年に入ってからフィンランド語の教室に通ったり料理教室に通ってみたり色々やっているよ。", en: "By the way, since the start of the year, I've been keeping busy taking Finnish classes and even cooking classes." },
+      { id: 12, jp: "最近はふたりして頭を抱えている。先行き不透明、まあずっとそうなんだけどね。", en: "Lately, we're both trying to figure things out together. The future feels pretty uncertain—well, I guess it always has been, right?" },
+      { id: 13, jp: "料理教室とっても気になる。いいね、ワクワクだね。", en: "I'm super curious about your cooking classes. That sounds so exciting!" },
+      { id: 14, jp: "私もなんだかんだ忙しい。一番大きな変化はデザインを学び始めたことかも。", en: "I've been keeping busy one way or another too. The biggest change for me is that I took up graphic design." },
+      { id: 15, jp: "ようやく暖かくなってきたよ。", en: "It's finally starting to warm up here." },
+      { id: 16, jp: "でも1日中、太陽が出ている割に朝と夜はやっぱり涼しいというか、寒いというか。", en: "Even though the sun is out all day, mornings and evenings are still pretty cool—or rather, cold." },
+      { id: 17, jp: "ここらが海沿いで風が強いのもあるかも。", en: "It might be because we live right by the coast and it gets quite breezy." },
+      { id: 18, jp: "なんかどんどん暑くなっていくよね。熱中症とか気をつけてね。", en: "It feels like it's getting hotter and hotter though, so be careful not to get heat stroke!" },
+      { id: 19, jp: "料理教室すごくよかった。でも作り方を教わってみんなで同じものを作るわけではなくて、コース料理を分担してどんどん作っていくみたいな感じだった。", en: "The cooking class was actually great! Instead of everyone making the same dish, we split up and prepped a full course meal together as we went along." },
+      { id: 20, jp: "イメージしていた教室でもなかった。", en: "It wasn't quite what I had pictured." },
+      { id: 21, jp: "前回から色々あって端的に言うのが難しいかも。", en: "So much has happened since last time that it's hard to sum it up briefly." },
+      { id: 22, jp: "でも今は一応落ち着いたというか、落ち着かせたというか、そんな感じかな。ありがとうね。", en: "But things have finally settled down—or rather, I managed to settle them down—for now. Thanks for checking in." },
+      { id: 23, jp: "忙しいと思うけど、元気にいてくれたら何よりです。", en: "I know you're busy, but as long as you're staying healthy, that's all that matters." },
+      { id: 24, jp: "ここから海沿いなんだね。フィンランド、海のイメージある。", en: "Oh, so you live near the coast! Finland always gives me that ocean vibe." },
+      { id: 25, jp: "6月にも猛暑って言ってたけど、まだまだ暑い。でも日は短くなっていて、ちょっと寂しいという感じの最近かな。", en: "They talked about a heatwave back in June, but it's still hot. Lately, though, the days are getting shorter, which feels a bit bittersweet." },
+      { id: 26, jp: "話し相手になれることがあったら言ってね。こちらは忙しさは一段落をしました。", en: "Let me know if you ever need someone to talk to. My workload has finally wrapped up and settled down." },
+      { id: 27, jp: "昨日実家に引っ越しをしたよ。新しいおうちを買ったから、みんなでこれからもまた引っ越す。", en: "I temporarily moved back to my family home yesterday. Since we bought a new house, we're going to relocate and move in together again soon." },
+      { id: 28, jp: "時が経つのは早いね。どちらの国でも年末年始は特別な時間と思うから、安心してゆっくりできる時になるといいな。", en: "Time really flies, doesn't it? The holiday season is a cherished time of year in any country, so I hope you get a chance to decompress and unwind." },
+      { id: 29, jp: "実は来年春の北欧ヨーロッパに行こうと思ってるんだけど、その頃はまだそこにいる？", en: "Actually, I'm planning to head over to Northern Europe next spring—will you still be around there at that time?" },
+      { id: 30, jp: "お引越しするんだなと思っていたけど、実家だったんだね。それで家族みんな一緒に新しいおうちに改めてお引越しってことか。", en: "I thought you were just moving houses, but it was your family home! So you guys will all relocate together to your new home after that." },
+      { id: 31, jp: "もう2025年もラストスパートに向かってるね。旅行の計画についても共有してくれてありがとう。", en: "We're already counting down the final months of the year! Thanks for sharing your travel plans with me." },
+      { id: 32, jp: "ベストのタイミングでより良い旅になりますように。", en: "I hope you make a great trip out of it at the absolute best time." },
+      { id: 33, jp: "実は来年1月末頃フィンランド駐在終わって、日本へ帰国することになったよ。", en: "Actually, my assignment in Finland is wrapping up in late January, and I've decided to head back to Japan!" },
+      { id: 34, jp: "なので、この年末年始は日本に帰らず、ヨーロッパで過ごすことにしたんだ。帰国後落ち着いたらぜひまた会おう。", en: "Because of that, I won't be returning to Japan for the holidays, and instead, I'm going to spend them traveling in Europe. Let's definitely reunite once I'm back." },
+      { id: 35, jp: "慣れない土地で本当にお疲れ様。計何年になるんだろう。結構長かったよね。", en: "You've truly done an amazing job living in such an unfamiliar place. How many years was your overseas assignment in total? It must have been pretty long." },
+      { id: 36, jp: "あと少しのフィンランド生活楽しんでね。知り合った人とも思いっきり一緒に過ごしてね。", en: "Make the most of your remaining time in Finland and soak up every moment with the people you've met!" },
+      { id: 37, jp: "カルダモンの粗挽きってスーパーとかでよく売ってる？夏みかんチョコ美味しかった。", en: "Do they sell pre-ground or coarse cardamom at local supermarkets? That thick-skinned citrus with dark chocolate was incredible." },
+      { id: 38, jp: "肉厚の夏みかんにチョコも厚めにかかってて両方贅沢だなと思った。爽やかで今の季節にもぴったりだね、ありがとう。", en: "Having both thick chocolate and thick citrus felt so decadent. It's so refreshing and spot on for this time of year—thanks so much!" },
+      { id: 39, jp: "素敵なコメントありがとう。肉厚という表現使わせてもらいます。", en: "Thanks for the sweet compliment about thick-skinned—I'm definitely going to adopt that expression!" },
+      { id: 40, jp: "今日カルダモンロールを焼いたよ。やっぱりパウダーのカルダモンとは全然違ってカルダモンの味が濃い。", en: "I made some home-baked cardamom rolls today. It tastes completely different from powdered cardamom, and the rich flavor is so strong." },
+      { id: 41, jp: "現地の味とまではいかないけれど、かなり近づいたと思う。買ってきてくれたおかげです。次会うときにはお土産で持っていくね。", en: "It's not quite authentic, but it came pretty close! Thanks to the ingredients you brought back for me. I'll definitely bring some over as a souvenir next time we meet up." }
+    ];
+
+    // ==========================================
+    // 3. State & Voice Blacklist Management
+    // ==========================================
+    const STORAGE_KEY = 'shadowing_mastered_ids_v1';
+    let masteredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
+
+    const VOICE_BLACKLIST = [
+      'bad news', 'good news', 'whisper', 'zarvox', 'hysterical', 'jester',
+      'albert', 'bahh', 'bells', 'boing', 'bubbles', 'cellos', 'deranged',
+      'organ', 'superstar', 'trinoids', 'wobble', 'fred', 'junior', 'kathy', 'princess', 'ralph'
+    ];
+
+    let isPlaying = false;
+    let currentIndex = 0;
+    let phase = 'idle'; // 'idle' | 'jp' | 'thinking' | 'en'
+    let timerId = null;
+    let playbackSessionId = 0;
+
+    let jpVoices = [];
+    let enVoices = [];
+
+    // DOM Elements
+    const jpSelect = document.getElementById('jpVoiceSelect');
+    const enSelect = document.getElementById('enVoiceSelect');
+    const phraseListEl = document.getElementById('phraseList');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const statusDot = document.getElementById('statusDot');
+    const statusText = document.getElementById('statusText');
+    const indexText = document.getElementById('indexText');
+    const progressPill = document.getElementById('progressPill');
+
+    // ==========================================
+    // 4. Voice Loading & Filtering
+    // ==========================================
+    function loadVoices() {
+      const allVoices = window.speechSynthesis.getVoices();
+      if (!allVoices.length) return;
+
+      const filtered = allVoices.filter((v) => {
+        const lower = v.name.toLowerCase();
+        return !VOICE_BLACKLIST.some((bad) => lower.includes(bad));
+      });
+
+      jpVoices = filtered.filter((v) => v.lang.toLowerCase().startsWith('ja'));
+      enVoices = filtered.filter((v) => v.lang.toLowerCase().startsWith('en'));
+
+      // Populate JP Select
+      jpSelect.innerHTML = '';
+      jpVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${v.name} (${v.lang})`;
+        jpSelect.appendChild(opt);
+      });
+
+      // Auto-select high quality JP voice
+      const bestJpIdx = jpVoices.findIndex((v) =>
+        /kyoko|otoya|google|premium|enhanced|natural/i.test(v.name)
+      );
+      if (bestJpIdx >= 0) jpSelect.value = bestJpIdx;
+
+      // Populate EN Select
+      enSelect.innerHTML = '';
+      enVoices.forEach((v, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${v.name} (${v.lang})`;
+        enSelect.appendChild(opt);
+      });
+
+      // Auto-select high quality US/Native EN voice
+      const bestEnIdx = enVoices.findIndex((v) =>
+        /samantha|google us english|alex|ava|allison|premium|enhanced|natural/i.test(v.name)
+      );
+      if (bestEnIdx >= 0) enSelect.value = bestEnIdx;
+    }
+
+    window.speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+
+    // ==========================================
+    // 5. Render UI
+    // ==========================================
+    function updateHeaderStats() {
+      progressPill.textContent = `完了: ${masteredIds.size} / ${PHRASES.length}`;
+      indexText.textContent = `${currentIndex + 1} / ${PHRASES.length}`;
+    }
+
+    function updateStatusUI(newPhase) {
+      phase = newPhase;
+      statusDot.className = 'dot';
+      if (phase === 'jp') {
+        statusDot.classList.add('jp');
+        statusText.textContent = '🇯🇵 日本語を読み上げ中...';
+      } else if (phase === 'thinking') {
+        statusDot.classList.add('think');
+        statusText.textContent = '🧠 英語を頭で考えてみましょう...';
+      } else if (phase === 'en') {
+        statusDot.classList.add('en');
+        statusText.textContent = '🇺🇸 英文を読み上げ中...';
+      } else {
+        statusText.textContent = '待機中（タップで開始）';
+      }
+      renderList();
+    }
+
+    function renderList() {
+      phraseListEl.innerHTML = '';
+      PHRASES.forEach((item, idx) => {
+        const isCurrent = idx === currentIndex;
+        const isMastered = masteredIds.has(item.id);
+        const shouldBlur = isPlaying && isCurrent && phase === 'thinking';
+
+        const card = document.createElement('div');
+        card.className = `phrase-card ${isCurrent ? 'active' : ''} ${isMastered ? 'mastered' : ''}`;
+        card.id = `card-${idx}`;
+
+        // Tap card text to jump and start playback
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.check-btn')) return;
+          jumpToIndex(idx);
+        });
+
+        const header = document.createElement('div');
+        header.className = 'card-header';
+
+        const jpDiv = document.createElement('div');
+        jpDiv.className = 'jp-text';
+        jpDiv.textContent = `${idx + 1}. ${item.jp}`;
+
+        const checkBtn = document.createElement('button');
+        checkBtn.className = `check-btn ${isMastered ? 'checked' : ''}`;
+        checkBtn.innerHTML = '✓';
+        checkBtn.title = '覚えた（スキップ対象）';
+        checkBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleMastered(item.id);
+        });
+
+        header.appendChild(jpDiv);
+        header.appendChild(checkBtn);
+
+        const enContainer = document.createElement('div');
+        enContainer.className = 'en-container';
+
+        const enDiv = document.createElement('div');
+        enDiv.className = `en-text ${shouldBlur ? 'blurred' : ''}`;
+        enDiv.textContent = item.en;
+        enContainer.appendChild(enDiv);
+
+        if (shouldBlur) {
+          const brainOverlay = document.createElement('div');
+          brainOverlay.className = 'brain-overlay';
+          brainOverlay.innerHTML = '🧠 <span>Thinking Time...</span>';
+          enContainer.appendChild(brainOverlay);
+        }
+
+        card.appendChild(header);
+        card.appendChild(enContainer);
+        phraseListEl.appendChild(card);
+      });
+
+      updateHeaderStats();
+
+      // Auto-scroll active card into view smoothly
+      const activeCard = document.getElementById(`card-${currentIndex}`);
+      if (activeCard && isPlaying) {
+        activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    // ==========================================
+    // 6. Playback & Loop Logic
+    // ==========================================
+    function sanitizeForSpeech(text, lang) {
+      if (lang === 'jp') {
+        return text.replace(/\s*\/\s*/g, '、');
+      }
+      return text.replace(/\s*\/\s*/g, ', ');
+    }
+
+    function stopAudio() {
+      playbackSessionId++;
+      clearTimeout(timerId);
+      window.speechSynthesis.cancel();
+    }
+
+    function findNextUnmasteredIndex(startIdx) {
+      if (masteredIds.size >= PHRASES.length) return -1;
+      for (let i = 0; i < PHRASES.length; i++) {
+        const candidate = (startIdx + i) % PHRASES.length;
+        if (!masteredIds.has(PHRASES[candidate].id)) {
+          return candidate;
+        }
+      }
+      return -1;
+    }
+
+    function playStep(index, sessionId) {
+      if (!isPlaying || sessionId !== playbackSessionId) return;
+
+      const validIdx = findNextUnmasteredIndex(index);
+      if (validIdx === -1) {
+        // All items mastered
+        isPlaying = false;
+        playPauseBtn.textContent = '▶ 再生スタート';
+        playPauseBtn.classList.remove('playing');
+        updateStatusUI('idle');
+        alert('すべてのフレーズを習得（チェック）しました！リセットボタンで再学習できます。');
+        return;
+      }
+
+      currentIndex = validIdx;
+      const item = PHRASES[currentIndex];
+
+      // Step 1: Speak Japanese
+      updateStatusUI('jp');
+      const jpUtter = new SpeechSynthesisUtterance(sanitizeForSpeech(item.jp, 'jp'));
+      jpUtter.lang = 'ja-JP';
+      if (jpVoices[jpSelect.value]) {
+        jpUtter.voice = jpVoices[jpSelect.value];
+      }
+      jpUtter.rate = 1.05;
+
+      jpUtter.onend = () => {
+        if (!isPlaying || sessionId !== playbackSessionId) return;
+
+        // Step 2: Thinking Time (Blur + Brain Icon)
+        updateStatusUI('thinking');
+        const pauseDurationMs = item.en.length * 70 + 600;
+
+        timerId = setTimeout(() => {
+          if (!isPlaying || sessionId !== playbackSessionId) return;
+
+          // Step 3: Speak English
+          updateStatusUI('en');
+          const enUtter = new SpeechSynthesisUtterance(sanitizeForSpeech(item.en, 'en'));
+          enUtter.lang = 'en-US';
+          if (enVoices[enSelect.value]) {
+            enUtter.voice = enVoices[enSelect.value];
+          }
+          enUtter.rate = 1.0;
+
+          enUtter.onend = () => {
+            if (!isPlaying || sessionId !== playbackSessionId) return;
+            timerId = setTimeout(() => {
+              playStep((currentIndex + 1) % PHRASES.length, sessionId);
+            }, 500);
+          };
+
+          enUtter.onerror = () => {
+            if (!isPlaying || sessionId !== playbackSessionId) return;
+            playStep((currentIndex + 1) % PHRASES.length, sessionId);
+          };
+
+          window.speechSynthesis.speak(enUtter);
+        }, pauseDurationMs);
+      };
+
+      jpUtter.onerror = () => {
+        if (!isPlaying || sessionId !== playbackSessionId) return;
+        playStep((currentIndex + 1) % PHRASES.length, sessionId);
+      };
+
+      window.speechSynthesis.speak(jpUtter);
+    }
+
+    function togglePlayPause() {
+      if (isPlaying) {
+        isPlaying = false;
+        stopAudio();
+        playPauseBtn.textContent = '▶ 再生スタート';
+        playPauseBtn.classList.remove('playing');
+        updateStatusUI('idle');
+      } else {
+        isPlaying = true;
+        playPauseBtn.textContent = '■ 停止する';
+        playPauseBtn.classList.add('playing');
+        stopAudio();
+        playStep(currentIndex, playbackSessionId);
+      }
+    }
+
+    function jumpToIndex(idx) {
+      currentIndex = idx;
+      isPlaying = true;
+      playPauseBtn.textContent = '■ 停止する';
+      playPauseBtn.classList.add('playing');
+      stopAudio();
+      playStep(currentIndex, playbackSessionId);
+    }
+
+    function toggleMastered(id) {
+      if (masteredIds.has(id)) {
+        masteredIds.delete(id);
+      } else {
+        masteredIds.add(id);
+      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+      renderList();
+
+      // If currently playing item was just mastered, skip immediately
+      if (isPlaying && PHRASES[currentIndex].id === id) {
+        stopAudio();
+        playStep((currentIndex + 1) % PHRASES.length, playbackSessionId);
+      }
+    }
+
+    playPauseBtn.addEventListener('click', togglePlayPause);
+
+    resetBtn.addEventListener('click', () => {
+      if (confirm('「覚えた」のチェックをすべて解除しますか？')) {
+        masteredIds.clear();
+        localStorage.removeItem(STORAGE_KEY);
+        renderList();
+      }
+    });
+
+    // Initial render
+    renderList();
+  </script>
+</body>
+</html>
