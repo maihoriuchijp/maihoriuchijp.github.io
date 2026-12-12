@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- GitLab Pajamas inspired Sky / Cyan gradient -->
+    <linearGradient id="glSkyGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0ea5e9"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 背景（iOS / Pajamas クリーンなラウンド角ベース） -->
+  <rect width="512" height="512" rx="112" fill="url(#glSkyGrad)"/>
+
+  <!-- 幾何学グリッドのアクセント（GitLab Design System の整然としたあしらい） -->
+  <circle cx="256" cy="256" r="182" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="4"/>
+
+  <!-- メインモチーフ：食品科学フラスコ ＋ 植物リーフのラインアート（絵文字不使用） -->
+  <g fill="none" stroke="#ffffff" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <!-- フラスコ口部・首部 -->
+    <line x1="212" y1="108" x2="300" y2="108"/>
+    <path d="M224 108 V178 L138 342 C126 365 142 396 168 396 H344 C370 396 386 365 374 342 L288 178 V108"/>
+  </g>
+
+  <!-- フラスコ内の液体領域（ホワイト＆ライトシアン） -->
+  <path d="M168 312 L344 312 L364 350 C372 366 360 386 342 386 H170 C152 386 140 366 148 350 Z" fill="#ffffff" fill-opacity="0.92"/>
+
+  <!-- フラスコ内のリーフ＆分子ノード（食品学の象徴） -->
+  <path d="M256 226 C224 226 202 252 204 282 C232 282 252 260 256 226 Z" fill="#e0f2fe" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M256 226 C288 226 310 252 308 282 C280 282 260 260 256 226 Z" fill="#bae6fd" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+
+  <!-- 液面上のアクセントドット（Pajamas バッジ風） -->
+  <circle cx="222" cy="348" r="11" fill="#0284c7"/>
+  <circle cx="262" cy="356" r="8" fill="#0ea5e9"/>
+  <circle cx="296" cy="344" r="10" fill="#0369a1"/>
+</svg>

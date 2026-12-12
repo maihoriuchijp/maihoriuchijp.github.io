@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- iPhone / iOS Safari PWA & オフライン動作対応メタタグ -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="食品学クイズ">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0284c7">
+    <title>食品学マスタークイズ | Food Science Quiz</title>
+
+    <!-- iPhone ホーム画面アイコン & ファビコン（GitLab Pajamas inspired SVG） -->
+    <link rel="apple-touch-icon" href="./icon.svg">
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="./manifest.json">
+
+    <!-- 完全オフラインでも確実に描画される軽量スタイル＆ユーティリティ -->
+    <style>
+        :root {
+            --brand-50: #f0f9ff;
+            --brand-100: #e0f2fe;
+            --brand-200: #bae6fd;
+            --brand-300: #7dd3fc;
+            --brand-400: #38bdf8;
+            --brand-500: #0ea5e9;
+            --brand-600: #0284c7;
+            --brand-700: #0369a1;
+            --brand-800: #075985;
+            --brand-900: #0c4a6e;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-500: #64748b;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
+            background-color: #e8f4fc;
+            color: var(--slate-800);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* レイアウト・タイポグラフィ・カラーユーティリティ */
+        .hidden { display: none !important; }
+        .flex { display: flex; }
+        .flex-col { flex-direction: column; }
+        .flex-1 { flex: 1 1 0%; }
+        .shrink-0 { flex-shrink: 0; }
+        .grid { display: grid; }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .items-center { align-items: center; }
+        .items-start { align-items: flex-start; }
+        .items-end { align-items: flex-end; }
+        .items-baseline { align-items: baseline; }
+        .justify-between { justify-content: space-between; }
+        .justify-center { justify-content: center; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-1\.5 { gap: 0.375rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-2\.5 { gap: 0.625rem; }
+
+        .w-full { width: 100%; }
+        .max-w-lg { max-width: 32rem; }
+        .max-w-sm { max-width: 24rem; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .h-dvh { height: 100vh; height: 100dvh; }
+        .h-full { height: 100%; }
+        .h-1 { height: 0.25rem; }
+        .w-1\.5 { width: 0.375rem; }
+        .h-1\.5 { height: 0.375rem; }
+        .w-3 { width: 0.75rem; }
+        .h-3 { height: 0.75rem; }
+        .w-3\.5 { width: 0.875rem; }
+        .h-3\.5 { height: 0.875rem; }
+        .w-4 { width: 1rem; }
+        .h-4 { height: 1rem; }
+        .w-7 { width: 1.75rem; }
+        .h-7 { height: 1.75rem; }
+        .w-8 { width: 2rem; }
+        .h-8 { height: 2rem; }
+
+        .p-1 { padding: 0.25rem; }
+        .p-2 { padding: 0.5rem; }
+        .p-2\.5 { padding: 0.625rem; }
+        .p-3 { padding: 0.75rem; }
+        .p-3\.5 { padding: 0.875rem; }
+        .p-4 { padding: 1rem; }
+        .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+        .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+        .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+        .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+        .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+        .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+        .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+        .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+        .py-8 { padding-top: 2rem; padding-bottom: 2rem; }
+        .pt-0\.5 { padding-top: 0.125rem; }
+        .pt-1 { padding-top: 0.25rem; }
+        .pt-2 { padding-top: 0.5rem; }
+        .pt-2\.5 { padding-top: 0.625rem; }
+        .pt-3 { padding-top: 0.75rem; }
+        .pb-2 { padding-bottom: 0.5rem; }
+        .pb-3 { padding-bottom: 0.75rem; }
+        .pl-8 { padding-left: 2rem; }
+        .pr-0\.5 { padding-right: 0.125rem; }
+        .pr-3 { padding-right: 0.75rem; }
+
+        .m-0 { margin: 0; }
+        .mt-0\.5 { margin-top: 0.125rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mx-0\.5 { margin-left: 0.125rem; margin-right: 0.125rem; }
+
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-2 > * + * { margin-top: 0.5rem; }
+        .space-y-2\.5 > * + * { margin-top: 0.625rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+
+        .overflow-hidden { overflow: hidden; }
+        .overflow-y-auto { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+        .relative { position: relative; }
+        .absolute { position: absolute; }
+        .sticky { position: sticky; }
+        .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+        .top-0 { top: 0; }
+        .top-1\/2 { top: 50%; }
+        .left-3 { left: 0.75rem; }
+        .-translate-y-1\/2 { transform: translateY(-50%); }
+        .z-10 { z-index: 10; }
+        .z-30 { z-index: 30; }
+        .z-40 { z-index: 40; }
+
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .leading-none { line-height: 1; }
+        .leading-relaxed { line-height: 1.625; }
+        .tracking-tight { letter-spacing: -0.025em; }
+        .tracking-wider { letter-spacing: 0.05em; }
+        .uppercase { text-transform: uppercase; }
+        .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+
+        .text-\[10px\] { font-size: 10px; }
+        .text-\[11px\] { font-size: 11px; }
+        .text-xs { font-size: 0.75rem; line-height: 1rem; }
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-base { font-size: 1rem; line-height: 1.5rem; }
+        .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+        .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+        .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+
+        .bg-white { background-color: #ffffff; }
+        .bg-slate-50 { background-color: var(--slate-50); }
+        .bg-slate-50\/40 { background-color: rgba(248, 250, 252, 0.4); }
+        .bg-slate-100 { background-color: var(--slate-100); }
+        .bg-slate-900\/50 { background-color: rgba(15, 23, 42, 0.5); }
+        .bg-slate-900\/45 { background-color: rgba(15, 23, 42, 0.45); }
+        .bg-brand-50 { background-color: var(--brand-50); }
+        .bg-brand-50\/60 { background-color: rgba(240, 249, 255, 0.6); }
+        .bg-brand-50\/70 { background-color: rgba(240, 249, 255, 0.7); }
+        .bg-brand-100 { background-color: var(--brand-100); }
+        .bg-brand-500 { background-color: var(--brand-500); }
+        .bg-brand-600 { background-color: var(--brand-600); }
+        .bg-brand-700 { background-color: var(--brand-700); }
+        .bg-gradient-summary {
+            background: linear-gradient(90deg, var(--brand-50) 0%, #ffffff 55%, var(--brand-100) 100%);
+        }
+
+        .bg-amber-50 { background-color: #fffbeb; }
+        .bg-amber-50\/30 { background-color: rgba(255, 251, 235, 0.3); }
+        .bg-amber-100 { background-color: #fef3c7; }
+        .bg-amber-500 { background-color: #f59e0b; }
+        .bg-emerald-50 { background-color: #ecfdf5; }
+        .bg-emerald-100 { background-color: #d1fae5; }
+        .bg-emerald-600 { background-color: #059669; }
+        .bg-emerald-700 { background-color: #047857; }
+        .bg-rose-50 { background-color: #fff1f2; }
+        .bg-rose-50\/40 { background-color: rgba(255, 241, 242, 0.4); }
+        .bg-rose-100 { background-color: #ffe4e6; }
+
+        .text-white { color: #ffffff; }
+        .text-slate-400 { color: var(--slate-400); }
+        .text-slate-500 { color: var(--slate-500); }
+        .text-slate-600 { color: var(--slate-600); }
+        .text-slate-700 { color: var(--slate-700); }
+        .text-slate-800 { color: var(--slate-800); }
+        .text-slate-900 { color: var(--slate-900); }
+        .text-brand-600 { color: var(--brand-600); }
+        .text-brand-700 { color: var(--brand-700); }
+        .text-brand-800 { color: var(--brand-800); }
+        .text-amber-600 { color: #d97706; }
+        .text-amber-700 { color: #b45309; }
+        .text-amber-800 { color: #92400e; }
+        .text-amber-900 { color: #78350f; }
+        .text-emerald-600 { color: #059669; }
+        .text-emerald-700 { color: #047857; }
+        .text-emerald-800 { color: #065f46; }
+        .text-rose-600 { color: #e11d48; }
+        .text-rose-800 { color: #9f1239; }
+
+        .border { border: 1px solid var(--slate-200); }
+        .border-2 { border: 2px solid var(--slate-200); }
+        .border-b { border-bottom: 1px solid var(--slate-200); }
+        .border-t { border-top: 1px solid var(--slate-200); }
+        .border-l-4 { border-left: 4px solid var(--brand-500); }
+        .border-l-brand-500 { border-left-color: var(--brand-500); }
+        .border-slate-100 { border-color: var(--slate-100); }
+        .border-slate-200 { border-color: var(--slate-200); }
+        .border-slate-200\/70 { border-color: rgba(226, 232, 240, 0.7); }
+        .border-slate-200\/80 { border-color: rgba(226, 232, 240, 0.8); }
+        .border-slate-300 { border-color: var(--slate-300); }
+        .border-brand-200 { border-color: var(--brand-200); }
+        .border-brand-300 { border-color: var(--brand-300); }
+        .border-brand-400 { border-color: var(--brand-400); }
+        .border-brand-500 { border-color: var(--brand-500); }
+        .border-brand-600 { border-color: var(--brand-600); }
+        .border-amber-200 { border-color: #fde68a; }
+        .border-amber-300 { border-color: #fcd34d; }
+        .border-emerald-200 { border-color: #a7f3d0; }
+        .border-emerald-600 { border-color: #059669; }
+        .border-rose-200 { border-color: #fecdd3; }
+        .border-rose-300 { border-color: #fda4af; }
+
+        .rounded { border-radius: 0.25rem; }
+        .rounded-md { border-radius: 0.375rem; }
+        .rounded-lg { border-radius: 0.5rem; }
+        .rounded-xl { border-radius: 0.75rem; }
+        .rounded-full { border-radius: 9999px; }
+
+        .shadow-sm { box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08); }
+        .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.12); }
+        .shadow-xl { box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15); }
+        .shadow-2xs { box-shadow: 0 1px 1px 0 rgba(15, 23, 42, 0.04); }
+
+        .transition-colors { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+        .transition-all { transition: all 0.25s ease-out; }
+        .disabled\:opacity-40:disabled { opacity: 0.4; }
+        .disabled\:opacity-45:disabled { opacity: 0.45; }
+        .disabled\:pointer-events-none:disabled { pointer-events: none; }
+        .opacity-45 { opacity: 0.45; }
+        .pointer-events-none { pointer-events: none; }
+
+        button {
+            font-family: inherit;
+            cursor: pointer;
+            background: transparent;
+        }
+        button:hover:not(:disabled) { filter: brightness(0.97); }
+
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--brand-200);
+            border-radius: 9999px;
+        }
+
+        /* GitLab Pajamasスタイル カード・ボタン */
+        .gl-card {
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+        }
+        .gl-btn {
+            transition: transform 0.12s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease;
+        }
+        .gl-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        @media (min-width: 640px) {
+            .sm\:p-5 { padding: 1.25rem; }
+            .sm\:p-4 { padding: 1rem; }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+            .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+            .sm\:border-x {
+                border-left: 1px solid var(--slate-200);
+                border-right: 1px solid var(--slate-200);
+            }
+        }
+    </style>
+</head>
+<body class="m-0 overflow-hidden">
+
+    <!-- アプリケーション全体コンテナ：スマホ画面の高さ（100dvh）いっぱいに確保 -->
+    <div id="app" class="h-dvh w-full max-w-lg mx-auto flex flex-col bg-white sm:border-x shadow-sm relative">
+
+        <!-- =====================================================================
+             トップナビゲーションバー（画面状態に応じて左上のボタン等を動的切替）
+        ====================================================================== -->
+        <header class="shrink-0 px-4 py-2.5 bg-white border-b flex items-center justify-between z-10">
+            <!-- 左側エリア：ホーム時はブランドロゴ、クイズ中は「中断して戻る」ボタン -->
+            <div class="flex items-center gap-2.5">
+                <button id="btn-abort-back" type="button" onclick="openAbortModal()" class="hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-300 transition-colors">
+                    <svg class="w-3.5 h-3.5 text-slate-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="15 18 9 12 15 6"/>
+                    </svg>
+                    <span>中断して戻る</span>
+                </button>
+
+                <div id="header-brand" class="flex items-center gap-2.5">
+                    <img src="./icon.svg" alt="食品学マスタークイズ アイコン" class="w-7 h-7 rounded shadow-2xs shrink-0">
+                    <div>
+                        <h1 class="text-sm font-bold tracking-tight text-slate-900 leading-none m-0">食品学マスタークイズ</h1>
+                        <p class="text-[10px] font-medium text-slate-500 mt-0.5 m-0">果実・きのこ・藻類 必須50語</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側エリア：進捗ステータスバッジ / リファレンスボタン -->
+            <div class="flex items-center gap-2">
+                <span id="header-weak-badge" class="flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    苦手: <span id="total-weak-count">0</span>問
+                </span>
+                <button id="btn-open-glossary" type="button" onclick="openGlossaryModal()" class="p-1.5 text-slate-500 bg-brand-50/60 border border-slate-200 rounded transition-colors" title="全50単語一覧" aria-label="全50単語一覧">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- プログレスバー -->
+        <div class="shrink-0 w-full h-1 bg-slate-100">
+            <div id="progress-bar" class="h-full bg-brand-500 transition-all" style="width: 0%"></div>
+        </div>
+
+        <!-- =====================================================================
+             1. ホーム画面（セクション選択：10問ずつ Section 1〜5）
+        ====================================================================== -->
+        <main id="screen-home" class="app-screen flex-1 flex flex-col justify-between p-4 sm:p-5 overflow-hidden">
+            <!-- 上部サマリーカード -->
+            <div class="shrink-0 p-3.5 rounded-lg bg-gradient-summary border border-brand-200 mb-3">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-brand-600 text-white uppercase tracking-wider">
+                            学習カリキュラム
+                        </span>
+                        <h2 class="text-sm sm:text-base font-bold text-slate-900 mt-1 m-0">
+                            セクションを選択して穴埋め演習
+                        </h2>
+                        <p class="text-[11px] text-slate-600 mt-0.5 m-0">
+                            説明と例文の空欄 <code class="px-1 py-0.5 bg-brand-100 text-brand-800 rounded font-mono text-[10px]">(____)</code> から用語を想起し自己判定します。
+                        </p>
+                    </div>
+                    <div class="shrink-0 text-right bg-white px-2.5 py-1.5 rounded-md border border-brand-200 shadow-2xs">
+                        <div class="text-[10px] font-semibold text-slate-500">習得状況</div>
+                        <div class="text-sm font-extrabold text-brand-700"><span id="mastered-sections-count">0</span><span class="text-xs font-medium text-slate-400"> / 5</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- セクション一覧（スクロール領域） -->
+            <div id="sections-container" class="flex-1 overflow-y-auto space-y-2.5 pr-0.5">
+                <!-- JSでSection 1〜5カードを動的生成 -->
+            </div>
+
+            <!-- フッター：全体アクション -->
+            <div class="shrink-0 pt-3 mt-2 border-t flex items-center justify-between gap-2">
+                <button type="button" onclick="startAllWeakQuiz()" id="btn-all-weak" class="flex-1 py-2.5 px-3 rounded-lg bg-amber-50 disabled:opacity-45 disabled:pointer-events-none text-amber-900 border border-amber-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors">
+                    <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <span>全セクションの苦手問題を復習</span>
+                </button>
+                <button type="button" onclick="openGlossaryModal()" class="py-2.5 px-3 rounded-lg bg-white text-slate-700 border border-slate-300 font-semibold text-xs flex items-center justify-center gap-1 transition-colors">
+                    <span>単語一覧</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             2. クイズ画面（穴埋め形式・自己申告制）
+        ====================================================================== -->
+        <main id="screen-quiz" class="app-screen hidden flex-1 flex flex-col justify-between p-4 sm:p-5 overflow-hidden">
+            
+            <!-- 上部：セクション情報 & 進捗カウンター -->
+            <div class="shrink-0 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span id="quiz-section-badge" class="text-xs font-bold text-brand-800 bg-brand-100 border border-brand-200 px-2.5 py-0.5 rounded">
+                        Section 1
+                    </span>
+                    <span id="quiz-mode-badge" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded">
+                        苦手集中モード
+                    </span>
+                </div>
+                <span id="quiz-progress-text" class="text-xs font-bold text-slate-600">
+                    1 / 10 問目
+                </span>
+            </div>
+
+            <!-- 中央コンテンツ：問題カード & 例文カード（スクロール可能に確保） -->
+            <div class="flex-1 my-3 overflow-y-auto space-y-3 pr-0.5 flex flex-col justify-center">
+                
+                <!-- 「問題」ブロック（正解の単語の説明を表示 ※正解の単語は含まない） -->
+                <div class="p-4 rounded-lg gl-card border-l-4 border-l-brand-500 space-y-1.5">
+                    <div class="flex items-center gap-1.5 text-[11px] font-bold text-brand-700 uppercase tracking-wider">
+                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span>問題（用語の定義・特徴）</span>
+                    </div>
+                    <p id="quiz-problem-text" class="text-sm sm:text-base font-bold text-slate-900 leading-relaxed m-0">
+                        問題文がここに表示されます。
+                    </p>
+                </div>
+
+                <!-- 「例文」ブロック（(____) を含む日本語例文 ※答えを見るまでは単語を隠す） -->
+                <div class="p-4 rounded-lg bg-brand-50/70 border border-brand-200 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-1.5 text-[11px] font-bold text-slate-700 uppercase tracking-wider">
+                            <svg class="w-3.5 h-3.5 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
+                            </svg>
+                            <span>例文（空欄補充）</span>
+                        </div>
+                        <span id="example-status-pill" class="text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-slate-500 border border-slate-200">
+                            解答前
+                        </span>
+                    </div>
+                    <p id="quiz-example-text" class="text-xs sm:text-sm text-slate-800 leading-relaxed font-medium m-0">
+                        例文がここに表示されます。
+                    </p>
+                </div>
+
+                <!-- 正解開示パネル（「答えを見る」押下後に表示） -->
+                <div id="answer-reveal-box" class="hidden p-4 rounded-lg bg-white border-2 border-brand-500 shadow-sm space-y-2">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                        <span class="text-[11px] font-bold text-brand-700 uppercase tracking-wider">正解の単語</span>
+                        <span id="answer-id-tag" class="text-[10px] font-mono text-slate-400">#01</span>
+                    </div>
+                    <div id="answer-term-text" class="text-lg sm:text-xl font-extrabold text-brand-800 tracking-tight">
+                        正解単語
+                    </div>
+                    <div class="pt-1 text-xs text-slate-600 leading-relaxed bg-slate-50 p-2.5 rounded border border-slate-200/80">
+                        <span class="font-bold text-slate-800">【補足・関連事項】</span>
+                        <span id="answer-supp-text">補足テキスト</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 下部コントロール領域：状態A「答えを見る」 / 状態B「✕ 違った」「◯ 合ってた」 -->
+            <div class="shrink-0 pt-2">
+                <!-- 状態A：答えを見るボタン -->
+                <div id="controls-before-answer">
+                    <button type="button" onclick="revealAnswer()" class="gl-btn w-full py-3.5 px-4 rounded-lg bg-brand-600 text-white font-bold text-sm shadow-sm flex items-center justify-center gap-2">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                        </svg>
+                        <span>答えを見る</span>
+                    </button>
+                </div>
+
+                <!-- 状態B：自己判定ボタン（✕ 違った / ◯ 合ってた） -->
+                <div id="controls-after-answer" class="hidden space-y-2">
+                    <p class="text-center text-[11px] font-semibold text-slate-500 m-0">
+                        思い浮かべた単語は正解と一致していましたか？
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" onclick="submitSelfEvaluation(false)" class="gl-btn py-3 px-3 rounded-lg bg-rose-50 text-rose-800 border-2 border-rose-300 font-bold text-sm flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-rose-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            <span>違った</span>
+                        </button>
+                        <button type="button" onclick="submitSelfEvaluation(true)" class="gl-btn py-3 px-3 rounded-lg bg-emerald-600 text-white border-2 border-emerald-600 font-bold text-sm shadow-2xs flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="9"/>
+                            </svg>
+                            <span>合ってた</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             3. リザルト画面（セクション完了結果）
+        ====================================================================== -->
+        <main id="screen-result" class="app-screen hidden flex-1 flex flex-col justify-between p-4 sm:p-5 overflow-hidden">
+            <div class="shrink-0 text-center space-y-1.5 pb-3 border-b">
+                <span id="result-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-100 text-brand-800">
+                    Section 1 完了
+                </span>
+                <div class="flex items-baseline justify-center gap-1.5 pt-1">
+                    <span id="result-correct-count" class="text-4xl font-extrabold text-brand-600 tracking-tight">0</span>
+                    <span class="text-sm font-semibold text-slate-500">/ <span id="result-total-count">10</span> 問正解</span>
+                </div>
+                <p id="result-summary-msg" class="text-xs font-medium text-slate-600 m-0">
+                    お疲れ様でした。判定結果が保存されました。
+                </p>
+            </div>
+
+            <!-- 今回の演習結果リスト -->
+            <div class="flex-1 my-3 overflow-y-auto space-y-2 pr-0.5">
+                <div class="flex items-center justify-between sticky top-0 bg-white py-1 z-10">
+                    <h3 class="text-xs font-bold text-slate-700 uppercase tracking-wider m-0">今回の自己判定一覧</h3>
+                    <span id="result-weak-remaining" class="text-xs font-bold text-amber-700">苦手登録: 0問</span>
+                </div>
+                <div id="result-review-list" class="space-y-2">
+                    <!-- JSで描画 -->
+                </div>
+            </div>
+
+            <!-- フッターボタン -->
+            <div class="shrink-0 pt-2.5 border-t grid grid-cols-2 gap-2">
+                <button type="button" onclick="navigateToHome()" class="gl-btn py-2.5 px-3 rounded-lg bg-white text-slate-700 border border-slate-300 font-semibold text-xs flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+                    </svg>
+                    <span>ホームへ戻る</span>
+                </button>
+                <button id="btn-retry-weak-result" type="button" onclick="retryCurrentWeak()" class="gl-btn py-2.5 px-3 rounded-lg bg-brand-600 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-2xs">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    <span id="btn-retry-label">苦手のみ再挑戦</span>
+                </button>
+            </div>
+        </main>
+
+        <!-- =====================================================================
+             モーダル1：中断確認ダイアログ（破棄して戻る / 一時保存して戻る / キャンセル）
+        ====================================================================== -->
+        <div id="modal-abort" class="hidden absolute inset-0 bg-slate-900/50 z-40 flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl border shadow-xl w-full max-w-sm overflow-hidden">
+                <div class="p-4 border-b flex items-center gap-2.5 bg-slate-50">
+                    <div class="w-8 h-8 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900 m-0">学習を中断しますか？</h3>
+                        <p class="text-[11px] text-slate-500 mt-0.5 m-0">終了方法を選択してください</p>
+                    </div>
+                </div>
+                <div class="p-4 space-y-2.5">
+                    <p class="text-xs text-slate-600 leading-relaxed m-0">
+                        現在のセクションの進行状況を一時保存して後から再開するか、今回の進捗を破棄してホーム画面へ戻ることができます。
+                    </p>
+                    <div class="space-y-2 pt-1">
+                        <button type="button" onclick="handleAbortSaveAndExit()" class="gl-btn w-full py-2.5 px-3 rounded-lg bg-brand-600 text-white font-semibold text-xs flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span>一時保存してホームへ戻る</span>
+                        </button>
+                        <button type="button" onclick="handleAbortDiscardAndExit()" class="gl-btn w-full py-2.5 px-3 rounded-lg bg-rose-50 text-rose-800 border border-rose-200 font-semibold text-xs flex items-center justify-center gap-1.5">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            <span>進捗を破棄してホームへ戻る</span>
+                        </button>
+                        <button type="button" onclick="closeAbortModal()" class="gl-btn w-full py-2 px-3 rounded-lg bg-white text-slate-600 border border-slate-300 font-medium text-xs">
+                            キャンセル（学習を続ける）
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             モーダル2：全50単語データリファレンス
+        ====================================================================== -->
+        <div id="modal-glossary" class="hidden absolute inset-0 bg-slate-900/45 z-30 flex flex-col p-3 sm:p-4">
+            <div class="bg-white rounded-xl border shadow-lg flex-1 flex flex-col overflow-hidden">
+                <div class="p-3.5 border-b flex items-center justify-between bg-brand-50/60">
+                    <div class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                        <h3 class="text-sm font-bold text-slate-900 m-0">全50単語データ一覧</h3>
+                    </div>
+                    <button type="button" onclick="closeGlossaryModal()" class="p-1 rounded bg-slate-100 text-slate-500" aria-label="閉じる">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="p-2.5 border-b bg-white">
+                    <div class="relative">
+                        <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                        </svg>
+                        <input id="glossary-search" type="text" oninput="filterGlossary()" placeholder="単語・説明・補足で検索..." class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-300 rounded-md">
+                    </div>
+                </div>
+                <div id="glossary-list" class="flex-1 overflow-y-auto p-3 space-y-2.5">
+                    <!-- JSで描画 -->
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- =========================================================================
+         JavaScript ロジック & 50単語データセット & Service Worker登録
+    ========================================================================== -->
+    <script>
+        /**
+         * 全50単語データベース
+         */
+        const QUIZ_DATA = [
+            // ================= Section 1 (ID: 1 - 10) =================
+            {
+                id: 1, section: 1,
+                term: "真果",
+                desc: "花の子房が発育してできた果実。",
+                supp: "もも、うめ、さくらんぼ、ぶどうなどが該当する。果実類の基本的な分類区分の一つ。",
+                example: "ももやぶどうのように、植物学的に花の子房そのものが肥大して形成された果実は (____) に分類される。"
+            },
+            {
+                id: 2, section: 1,
+                term: "偽果（仮果）",
+                desc: "子房以外の萼（ガク）や花托などが肥大発達してできた果実。",
+                supp: "りんご、なし、びわ（仁果類）や、花托が果肉となるいちご（集合果）が代表例。",
+                example: "りんごやなしのように、私たちが普段食べている果肉部分が子房ではなく花托の発達したものである果実は (____) と呼ばれる。"
+            },
+            {
+                id: 3, section: 1,
+                term: "還元糖",
+                desc: "他の物質を還元する性質を持つ糖類の総称。",
+                supp: "果実の成熟初期に増加するブドウ糖（グルコース）や果糖（フルクトース）が該当する。",
+                example: "果実が成熟する初期段階ではデンプンが分解され、ブドウ糖や果糖といった (____) が増加する。"
+            },
+            {
+                id: 4, section: 1,
+                term: "非還元糖",
+                desc: "還元性を示さない糖類で、果実の甘味に大きく関与する。",
+                supp: "代表例はショ糖（スクロース）。成熟が進むにつれて増加し、バナナ・もも・かんきつ類に多い。",
+                example: "バナナやももでは、成熟が進むにつれてショ糖などの (____) の割合が高まり、強い甘味を呈するようになる。"
+            },
+            {
+                id: 5, section: 1,
+                term: "有機酸",
+                desc: "果実に含まれ、爽やかな酸味をもたらす酸性物質。",
+                supp: "リンゴ酸・クエン酸・酒石酸が代表的。未熟果に多く、成熟とともに減少して0.5〜1%程度になる。",
+                example: "未熟な果実にはリンゴ酸やクエン酸などの (____) が多く含まれているが、成熟が進むにつれて0.5〜1%程度まで減少する。"
+            },
+            {
+                id: 6, section: 1,
+                term: "糖酸比（甘味率）",
+                desc: "果実中の糖と有機酸の含有量の比率（糖%／酸%）。",
+                supp: "かんきつ類の食味指標として使われ、値が低いと酸味を強く感じ、高いと甘く感じる。貯蔵で上昇する。",
+                example: "みかんなどの食味評価には (____) が用いられ、貯蔵中に酸が減少してこの数値が上昇すると甘く感じられる。"
+            },
+            {
+                id: 7, section: 1,
+                term: "TCA回路（クエン酸回路）",
+                desc: "摂取した栄養素を酸化分解してエネルギーを生み出す代謝経路。",
+                supp: "果実に含まれるリンゴ酸やクエン酸はこの回路の構成要素であり、最終的にエネルギー源となる。",
+                example: "果実に含まれるリンゴ酸やクエン酸は、生体内の (____) の構成要素として働き、最終的に酸化分解されてエネルギー源となる。"
+            },
+            {
+                id: 8, section: 1,
+                term: "プロビタミンA",
+                desc: "体内でビタミンA（レチノール）に変換される物質。",
+                supp: "植物性食品に含まれるα-カロテン、β-カロテン、クリプトキサンチンなどが該当し、みかんやすいくに多い。",
+                example: "みかんや果肉のオレンジ色のメロンには、体内でレチノールと同様の活性を示す (____) としてのカロテノイドが豊富に含まれる。"
+            },
+            {
+                id: 9, section: 1,
+                term: "ペクチン",
+                desc: "果実に多く含まれる難消化性多糖類（食物繊維の一種）。",
+                supp: "未熟果では不溶性のプロトペクチンだが、成熟に伴い水溶性ペクチンに変化し果肉を軟化させる。",
+                example: "果実が成熟して果肉が軟らかく多汁質になるのは、細胞壁にある不溶性の成分が分解されて水溶性の (____) に変わるためである。"
+            },
+            {
+                id: 10, section: 1,
+                term: "高メトキシペクチン",
+                desc: "メトキシ基の重量分率が7%（エステル化度43%）以上のペクチン。",
+                supp: "酸と糖の共存下でゼリー化する性質を持ち、ジャムやゼリーの製造に欠かせない。",
+                example: "ジャム加工において、酸と糖を加えることで強固にゲル化する性質を持つのは、エステル化度43%以上の (____) である。"
+            },
+
+            // ================= Section 2 (ID: 11 - 20) =================
+            {
+                id: 11, section: 2,
+                term: "アントシアニン",
+                desc: "りんご、ぶどう、いちごなどの赤色や紫色をつくる色素成分。",
+                supp: "酸性で赤、アルカリ性で紫〜青色に変化する。熱に不安定なため、ジャム等の加熱加工で退色しやすい。",
+                example: "ぶどうやいちごの鮮烈な赤紫色を担う色素は (____) であり、pHによって色調が変化し加熱によって退色しやすい性質がある。"
+            },
+            {
+                id: 12, section: 2,
+                term: "リコピン（リコペン）",
+                desc: "すいか、かき、トマトなどに含まれる赤色のカロテノイド色素。",
+                supp: "鮮やかな赤色を呈するが、β-イオノン構造を持たないためプロビタミンA活性はない。",
+                example: "赤肉種のすいかやトマトの鮮やかな赤色は (____) によるものだが、分子構造上の特徴からプロビタミンA活性は持たない。"
+            },
+            {
+                id: 13, section: 2,
+                term: "キーコンパウンド（鍵化合物）",
+                desc: "食品全体の香りの特徴を決定づけ、再現できる少数の香気成分。",
+                supp: "バナナ様香料の酢酸イソアミルや、マスクメロンの香りを特徴づける（Z）-6-ノネナールなどがある。",
+                example: "マスクメロンの芳醇な香りを特徴づける（Z）-6-ノネナールのように、その食品特有の香りを再現できる成分を (____) と呼ぶ。"
+            },
+            {
+                id: 14, section: 2,
+                term: "ポリフェノールオキシダーゼ",
+                desc: "果肉の切り口を酸化させ、褐色に変える酵素。",
+                supp: "りんごやバナナの「酵素的褐変」の原因。食塩水浸漬、短時間加熱、ビタミンC添加で防げる。",
+                example: "りんごの切り口を放置すると茶色く変色するのは、果肉中の (____) の働きによって酵素的褐変が起こるためである。"
+            },
+            {
+                id: 15, section: 2,
+                term: "アスコルビン酸オキシダーゼ",
+                desc: "還元型のビタミンCを酸化させ、ビタミン活性を低下させる酵素。",
+                supp: "果実の長期貯蔵や、カットして空気に触れることで働き、栄養価の損失につながる。",
+                example: "果実をカットして空気にさらしたり長期間貯蔵したりすると、 (____) が作用して還元型ビタミンCの活性が低下する。"
+            },
+            {
+                id: 16, section: 2,
+                term: "パパイン",
+                desc: "パパイアの未熟果や乳液に含まれる耐熱性のたんぱく質分解酵素。",
+                supp: "肉類を柔らかくし消化を助ける働きがあり、食肉軟化剤や肉料理のデザート等に利用される。",
+                example: "パパイアの未熟果や幹から採取される乳液には、耐熱性に優れたたんぱく質分解酵素である (____) が含まれている。"
+            },
+            {
+                id: 17, section: 2,
+                term: "ブロメリン",
+                desc: "パインアップルに含まれるたんぱく質分解酵素。",
+                supp: "果肉たんぱく質の半分を占め、肉類の消化を助ける。未熟果には口内を刺激するシュウ酸石灰も多い。",
+                example: "パインアップルが肉料理の後のデザートによく添えられるのは、果肉に含まれる (____) がたんぱく質の消化を助けるためである。"
+            },
+            {
+                id: 18, section: 2,
+                term: "ミラクリン",
+                desc: "酸味を甘味に感じさせる味覚変革たんぱく質。",
+                supp: "ミラクルフルーツに含まれ、口に含んだ後にレモンや希塩酸などを味わうと強い甘味を感じる。",
+                example: "ミラクルフルーツを噛んだ後にレモンを味わうと甘く感じるのは、果実に含まれる味覚変革たんぱく質 (____) の作用である。"
+            },
+            {
+                id: 19, section: 2,
+                term: "エチレン",
+                desc: "果実自身が放出し、成熟や呼吸を促進する植物ホルモン。",
+                supp: "収穫後の追熟や着色を早める。過熟果を未熟果と一緒に入れると着色が早まるのはこの作用による。",
+                example: "未熟な果実の近くに過熟果を置いておくと着色が早まるのは、過熟果から放出される微量の植物ホルモン (____) が作用するためである。"
+            },
+            {
+                id: 20, section: 2,
+                term: "クリマクテリックライズ",
+                desc: "植物ホルモンの作用により、果実の呼吸量が一時的に急増する現象。",
+                supp: "りんご、西洋なし、バナナ、もも等にみられる。かんきつ類やぶどうは起こらない（非クリマクテリック型）。",
+                example: "緑色のバナナを20℃で密閉処理すると呼吸量が一時的に急増する (____) が起こり、数日で黄色く熟して生食可能になる。"
+            },
+
+            // ================= Section 3 (ID: 21 - 30) =================
+            {
+                id: 21, section: 3,
+                term: "低温障害",
+                desc: "貯蔵適温より低い温度で保存した際に起こる品質劣化現象。",
+                supp: "一般に果実は0℃付近が適温だが、バナナは10℃以下で果皮が黒変するため常温〜やや高めで管理する。",
+                example: "バナナを10℃以下の冷蔵庫で保存すると果皮が黒く変色してしまうが、これは典型的な (____) によるものである。"
+            },
+            {
+                id: 22, section: 3,
+                term: "CA貯蔵",
+                desc: "低温管理に加え、庫内の酸素を減らし炭酸ガスを増やす貯蔵法。",
+                supp: "果実の呼吸を極限まで抑えて鮮度を保つ技術で、りんご等の長期保存（6ヵ月以上）に実用化されている。",
+                example: "庫内の温度を下げるだけでなくガス組成を人工的に制御する (____) を用いることで、りんごを6ヵ月以上新鮮に保存できる。"
+            },
+            {
+                id: 23, section: 3,
+                term: "追熟",
+                desc: "収穫後に一定期間置くことで、食べ頃の状態まで熟成させること。",
+                supp: "西洋なし（15〜20℃で約1週間）やバナナで不可欠。デンプンが糖に変わり、香りやなめらかさが増す。",
+                example: "西洋なしは収穫直後ではなく15〜20℃で約1週間の (____) を行うことで、デンプンが糖に変わり滑らかな食感と芳香が生まれる。"
+            },
+            {
+                id: 24, section: 3,
+                term: "ナリンギン",
+                desc: "グレープフルーツ特有の苦味のもととなるフラボノイド成分。",
+                supp: "かんきつ類に特徴的な色素・呈味成分の一つで、品種ごとの風味の個性を生み出す。",
+                example: "グレープフルーツを味わったときに感じる爽やかな苦味は、フラボノイドの一種である (____) に由来している。"
+            },
+            {
+                id: 25, section: 3,
+                term: "ソルビトール",
+                desc: "りんごの「蜜入り」現象を引き起こす糖アルコール。",
+                supp: "浸透圧が高いため細胞間隙に水分を引き寄せて溜める働きがあり、蜜入りの見た目と甘味を生む。",
+                example: "りんごの果肉に見られる「蜜入り」は、浸透圧の高い糖アルコールである (____) が細胞間隙に水分を集めることで生じる。"
+            },
+            {
+                id: 26, section: 3,
+                term: "石（せき）細胞",
+                desc: "リグニンとペントサンからなる厚い細胞壁を持つ硬い細胞。",
+                supp: "赤なし系の日本なしに多く存在し、果肉特有のシャリシャリ・ざらざらとした食感を生み出す。",
+                example: "赤なし系の日本なしを食べたときに感じる独特のざらざらとした舌触りは、果肉中に点在する (____) によるものである。"
+            },
+            {
+                id: 27, section: 3,
+                term: "脱渋（渋抜き）",
+                desc: "渋がきの可溶性タンニンを不溶性に変え、渋味を消す処理。",
+                supp: "アルコール脱渋などにより生成したアセトアルデヒドとタンニンを結合させ、口中で溶けないようにする。",
+                example: "渋がきを美味しく食べるためには、アルコール処理などで可溶性タンニンを不溶性に変える (____) の工程が欠かせない。"
+            },
+            {
+                id: 28, section: 3,
+                term: "ネクター",
+                desc: "果肉をすりつぶしたピューレを希釈して作る果肉飲料。",
+                supp: "果汁100%の天然果汁（ジュース）とは区別され、とろみと濃厚な果肉感を持つ加工飲料。",
+                example: "ももやあんずなどの果肉ピューレを希釈して作るとろみのある果肉飲料は、JAS規格等で (____) と呼ばれる。"
+            },
+            {
+                id: 29, section: 3,
+                term: "グラッセ",
+                desc: "糖果をさらに熱い糖液に漬け、乾燥させて光沢を出した菓子加工品。",
+                supp: "45℃前後で乾燥させる。ドレインドフルーツやクリスタルフルーツと並ぶ代表的な砂糖漬け加工法。",
+                example: "砂糖漬けにした果実をさらに熱い粘液に浸し、45℃前後で乾燥させて表面に美しい光沢を持たせた加工品を (____) という。"
+            },
+            {
+                id: 30, section: 3,
+                term: "担子菌門",
+                desc: "胞子を特定の器官の外側に作る真菌類のグループ。",
+                supp: "しいたけ、えのきたけ、まつたけなど、食用として流通するきのこの大半がこのグループに属する。",
+                example: "しいたけ、えのきたけ、まつたけなど、私たちが日常的に食用としているきのこの大多数は (____) に分類される。"
+            },
+
+            // ================= Section 4 (ID: 31 - 40) =================
+            {
+                id: 31, section: 4,
+                term: "子嚢菌門",
+                desc: "胞子を袋状の器官の中に作る真菌類のグループ。",
+                supp: "高級食材のトリュフや、漢方・薬膳にも使われる冬虫夏草などが代表的なきのこ。",
+                example: "ヨーロッパで高級食材として珍重されるトリュフは、胞子を袋の中に形成する (____) に属するきのこである。"
+            },
+            {
+                id: 32, section: 4,
+                term: "菌根菌",
+                desc: "生きた樹木の根と共生し、栄養をやり取りして発生するきのこ。",
+                supp: "まつたけやほんしめじが該当。木との共生が必要なため、腐生菌に比べて人工栽培が非常に難しい。",
+                example: "まつたけは赤マツなどの生きた根と共生する (____) であるため、現在でも安定的な人工栽培が非常に難しい。"
+            },
+            {
+                id: 33, section: 4,
+                term: "腐生菌",
+                desc: "枯木や倒木などの有機物を酵素で分解して栄養を得るきのこ。",
+                supp: "しいたけ、えのきたけ、まいたけ等。オガ屑を使った菌床栽培や原木栽培が可能で市場流通の主流。",
+                example: "オガ屑を用いた菌床栽培で大量生産されるえのきたけやぶなしめじは、木材成分を分解して育つ (____) のグループである。"
+            },
+            {
+                id: 34, section: 4,
+                term: "冬菇（どんこ）",
+                desc: "冬から春に生育し、傘が70%程度開いた肉厚な干しいたけ。",
+                supp: "傘が90〜100%開いた肉薄の「香信（こうしん）」と区別され、歯ごたえがあり煮物などに重宝される。",
+                example: "干しいたけのうち、傘が完全に開ききる前の70%程度で収穫された肉厚で歯ごたえの良いものは (____) と呼ばれる。"
+            },
+            {
+                id: 35, section: 4,
+                term: "エルゴステロール",
+                desc: "きのこ類に多く含まれるプロビタミンD（ビタミンD前駆体）。",
+                supp: "太陽光の紫外線を受けるとビタミンD2に変化するため、天日乾燥の乾しいたけや乾きくらげはDが豊富。",
+                example: "生しいたけを天日干しするとビタミンDが増えるのは、含まれている (____) が太陽光の紫外線によって変換されるためである。"
+            },
+            {
+                id: 36, section: 4,
+                term: "5'-グアニル酸",
+                desc: "きのこ類に特徴的な核酸系の旨味成分。",
+                supp: "生しいたけを加熱乾燥すると約2倍に増加する。昆布などのグルタミン酸と合わせると旨味が飛躍的に高まる。",
+                example: "乾しいたけのだし汁が濃厚な旨味を持つのは、加熱乾燥によって核酸系の旨味成分である (____) が約2倍に増えるためである。"
+            },
+            {
+                id: 37, section: 4,
+                term: "レンチオニン",
+                desc: "乾しいたけ特有の芳醇な香りをもたらす香気成分。",
+                supp: "生しいたけにはなく、乾燥工程やぬるま湯での水戻し中に、前駆体レンチニン酸から酵素的に生成される。",
+                example: "乾しいたけをぬるま湯で水戻しすると特有の芳醇な香りが立つのは、前駆体から酵素反応によって (____) が生成されるためである。"
+            },
+            {
+                id: 38, section: 4,
+                term: "エリタデニン",
+                desc: "しいたけの傘の部分に多く含まれるアデニン誘導体。",
+                supp: "血液中のコレステロール値を低下させる生理活性作用があり、生活習慣病予防の観点から注目される。",
+                example: "しいたけの菌傘部に多く含まれる生理活性物質 (____) には、血清コレステロール値を低下させる働きがある。"
+            },
+            {
+                id: 39, section: 4,
+                term: "レンチナン",
+                desc: "しいたけの子実体から得られるβ-1,3-グルカン（多糖類）。",
+                supp: "免疫賦活作用を通じて抗腫瘍効果を示す生理活性物質で、医薬品（抗がん剤補助等）にも応用される。",
+                example: "しいたけの熱水抽出物から分離される多糖類 (____) は、免疫賦活作用を介して抗腫瘍効果を示すことで知られる。"
+            },
+            {
+                id: 40, section: 4,
+                term: "褐藻類",
+                desc: "クロロフィルに加えフコキサンチン等の色素を持つ海藻類。",
+                supp: "こんぶ、わかめ、ひじき、もずく、あらめ等。日本の食用海藻の中で最も利用量が多いグループ。",
+                example: "こんぶ、わかめ、ひじき、もずくなど、日本の食卓で最も消費量が多い海藻グループは光合成色素の組成から (____) に分類される。"
+            },
+
+            // ================= Section 5 (ID: 41 - 50) =================
+            {
+                id: 41, section: 5,
+                term: "紅藻類",
+                desc: "フィコエリスリン等の赤色色素を持ち、深い水深でも育つ海藻。",
+                supp: "あまのり（海苔）、てんぐさ、つのまた等。褐藻類に次いで食用利用が多く、寒天やカラゲナンの原料になる。",
+                example: "あまのりや寒天の原料となるてんぐさは、フィコエリスリンなどの色素を持つ (____) に属する海藻である。"
+            },
+            {
+                id: 42, section: 5,
+                term: "グルタミン酸",
+                desc: "こんぶのだし汁の主役となるアミノ酸系の旨味成分。",
+                supp: "1908年に池田菊苗がこんぶから発見。まこんぶの遊離アミノ酸の60〜70%を占め、調味料としても普及。",
+                example: "1908年に池田菊苗博士がこんぶのだし汁から発見した旨味成分は (____) であり、まこんぶの遊離アミノ酸の6〜7割を占める。"
+            },
+            {
+                id: 43, section: 5,
+                term: "灰わかめ",
+                desc: "若いわかめに木灰などをまぶして乾燥させた伝統加工品。",
+                supp: "灰のアルカリ成分がクロロフィル（緑色色素）の分解を防ぐため、水戻し後も鮮やかな緑色を保てる。",
+                example: "鳴門地方の特産品である (____) は、木灰のアルカリ成分によってクロロフィルの分解を抑え、鮮やかな緑色を保っている。"
+            },
+            {
+                id: 44, section: 5,
+                term: "フコイダン",
+                desc: "褐藻類から抽出されるL-フコースを主成分とする粘性多糖類。",
+                supp: "おきなわもずく等に特に多い。水溶性食物繊維の一種で、免疫賦活作用や血液凝固防止作用が知られる。",
+                example: "おきなわもずくなどのぬめり成分に多く含まれる粘性多糖類 (____) には、血液凝固防止作用や免疫賦活作用が認められている。"
+            },
+            {
+                id: 45, section: 5,
+                term: "アルギン酸",
+                desc: "褐藻類の細胞壁に含まれるウロン酸重合体の粘性多糖類。",
+                supp: "希アルカリ水に溶けて強い粘性を示す。アルギン酸ナトリウムとして増粘剤・乳化剤やアイスクリームに利用。",
+                example: "こんぶの乾物量の約2割を占める細胞壁成分 (____) は、ナトリウム塩として食品の増粘剤やアイスクリームの安定剤に利用される。"
+            },
+            {
+                id: 46, section: 5,
+                term: "寒天",
+                desc: "紅藻類のてんぐさ等から抽出される多糖類（アガロース等）。",
+                supp: "ゼラチンの7〜8倍の凝固力を持ち、室温で固まる。和菓子・ゼリーのほか微生物の細菌培地にも使われる。",
+                example: "ゼラチンの7〜8倍もの強い凝固力を持ち、ようかんやみつまめのほか微生物の培養基にも利用される海藻由来の多糖類は (____) である。"
+            },
+            {
+                id: 47, section: 5,
+                term: "カラゲナン",
+                desc: "紅藻類の「つのまた」などに含まれる硫酸基を持つ酸性多糖。",
+                supp: "寒天よりゲル化力は弱いが保水・乳化・懸濁性に優れ、プリンやアイスクリーム等乳製品の安定剤に多用。",
+                example: "紅藻類のつのまた等から抽出される (____) は、優れた乳化・保水・懸濁性を活かしてプリンやアイスクリームの安定剤に用いられる。"
+            },
+            {
+                id: 48, section: 5,
+                term: "エイコサペンタエン酸（EPA）",
+                desc: "海藻類や魚介類に多く含まれる高度不飽和脂肪酸。",
+                supp: "陸上植物と異なり海藻の脂質には多く、あさくさのりでは全脂肪酸の50%以上をEPAが占める。",
+                example: "あさくさのりの脂質では、魚油にも多く含まれる高度不飽和脂肪酸の (____) が全脂肪酸の50%以上を占めている。"
+            },
+            {
+                id: 49, section: 5,
+                term: "ヨウ素",
+                desc: "海藻類に極めて豊富に含まれる必須ミネラル（無機質）。",
+                supp: "特にこんぶに桁違いに多い。内陸部でのヨウ素欠乏による甲状腺腫を防ぐため、海外ではヨウ素添加塩もある。",
+                example: "海藻類、とりわけこんぶに桁違いに多く含まれる必須ミネラルは (____) であり、不足すると甲状腺腫の原因となる。"
+            },
+            {
+                id: 50, section: 5,
+                term: "マンニトール",
+                desc: "乾燥こんぶの表面に白く浮き出る糖アルコールの一種。",
+                supp: "カビではなくこんぶ由来の旨味・甘味成分であり、きのこ類にも旨味成分として含まれている。",
+                example: "乾燥こんぶの表面に付着している白い粉状の物質はカビではなく、旨味や甘味を呈する糖アルコールの (____) である。"
+            }
+        ];
+
+        // =====================================================================
+        // LocalStorage キー定義とデータ管理
+        // =====================================================================
+        const STORAGE_KEYS = {
+            WEAK_IDS: 'food_quiz_weak_ids_v1',
+            MASTERED_SECTIONS: 'food_quiz_mastered_v1',
+            ATTEMPTED_SECTIONS: 'food_quiz_attempted_v1',
+            SUSPENDED_SESSION: 'food_quiz_suspended_v1'
+        };
+
+        let storageState = {
+            weakIds: new Set(),
+            masteredSections: new Set(),
+            attemptedSections: new Set(),
+            suspendedSession: null
+        };
+
+        let activeSession = {
+            sectionId: null,
+            mode: 'normal',
+            questions: [],
+            currentIndex: 0,
+            isAnswerRevealed: false,
+            results: []
+        };
+
+        // Service Worker登録（オフライン動作の要）
+        function registerServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' })
+                        .catch((err) => {
+                            console.warn('ServiceWorker registration skipped/failed:', err);
+                        });
+                });
+            }
+        }
+
+        function initApp() {
+            registerServiceWorker();
+            loadFromLocalStorage();
+            navigateToHome();
+        }
+
+        function loadFromLocalStorage() {
+            try {
+                const weak = JSON.parse(localStorage.getItem(STORAGE_KEYS.WEAK_IDS) || '[]');
+                const mastered = JSON.parse(localStorage.getItem(STORAGE_KEYS.MASTERED_SECTIONS) || '[]');
+                const attempted = JSON.parse(localStorage.getItem(STORAGE_KEYS.ATTEMPTED_SECTIONS) || '[]');
+                const suspended = JSON.parse(localStorage.getItem(STORAGE_KEYS.SUSPENDED_SESSION) || 'null');
+
+                storageState.weakIds = new Set(weak);
+                storageState.masteredSections = new Set(mastered);
+                storageState.attemptedSections = new Set(attempted);
+                storageState.suspendedSession = suspended;
+            } catch (e) {
+                console.error('Failed to load storage:', e);
+            }
+        }
+
+        function saveToLocalStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.WEAK_IDS, JSON.stringify([...storageState.weakIds]));
+                localStorage.setItem(STORAGE_KEYS.MASTERED_SECTIONS, JSON.stringify([...storageState.masteredSections]));
+                localStorage.setItem(STORAGE_KEYS.ATTEMPTED_SECTIONS, JSON.stringify([...storageState.attemptedSections]));
+                if (storageState.suspendedSession) {
+                    localStorage.setItem(STORAGE_KEYS.SUSPENDED_SESSION, JSON.stringify(storageState.suspendedSession));
+                } else {
+                    localStorage.removeItem(STORAGE_KEYS.SUSPENDED_SESSION);
+                }
+            } catch (e) {
+                console.error('Failed to save storage:', e);
+            }
+        }
+
+        // =====================================================================
+        // 確実な画面遷移制御（全画面要素を一度非表示にしてから対象画面のみ表示）
+        // =====================================================================
+        function switchScreen(targetScreenId) {
+            const screens = document.querySelectorAll('.app-screen');
+            screens.forEach(el => {
+                el.classList.add('hidden');
+            });
+
+            document.getElementById('modal-abort').classList.add('hidden');
+            document.getElementById('modal-glossary').classList.add('hidden');
+
+            const targetEl = document.getElementById(targetScreenId);
+            if (targetEl) {
+                targetEl.classList.remove('hidden');
+            }
+
+            const btnAbort = document.getElementById('btn-abort-back');
+            const headerBrand = document.getElementById('header-brand');
+            const btnGlossary = document.getElementById('btn-open-glossary');
+
+            if (targetScreenId === 'screen-quiz') {
+                btnAbort.classList.remove('hidden');
+                headerBrand.classList.add('hidden');
+                btnGlossary.classList.add('hidden');
+            } else {
+                btnAbort.classList.add('hidden');
+                headerBrand.classList.remove('hidden');
+                btnGlossary.classList.remove('hidden');
+            }
+        }
+
+        function navigateToHome() {
+            switchScreen('screen-home');
+            document.getElementById('progress-bar').style.width = '0%';
+            renderHomeSections();
+        }
+
+        // =====================================================================
+        // 1. ホーム画面レンダリング（Section 1〜5）
+        // =====================================================================
+        const SECTION_TITLES = {
+            1: "果実類の分類・糖・有機酸・ペクチン",
+            2: "果実の色素・香気・酵素・生理変化",
+            3: "果実の貯蔵・代表果実・きのこ入門",
+            4: "きのこの生態・機能性成分・褐藻類",
+            5: "紅藻類・海藻の旨味・粘性多糖・ミネラル"
+        };
+
+        function renderHomeSections() {
+            const container = document.getElementById('sections-container');
+            container.innerHTML = '';
+
+            const totalWeak = storageState.weakIds.size;
+            document.getElementById('total-weak-count').textContent = totalWeak;
+            document.getElementById('btn-all-weak').disabled = totalWeak === 0;
+
+            let masteredCount = 0;
+
+            for (let sec = 1; sec <= 5; sec++) {
+                const secItems = QUIZ_DATA.filter(item => item.section === sec);
+                const weakInSec = secItems.filter(item => storageState.weakIds.has(item.id));
+                const weakCount = weakInSec.length;
+
+                const isAttempted = storageState.attemptedSections.has(sec);
+                const isMastered = storageState.masteredSections.has(sec) && weakCount === 0;
+                if (isMastered) masteredCount++;
+
+                const hasSuspended = storageState.suspendedSession && storageState.suspendedSession.sectionId === sec;
+
+                let statusBadgesHTML = '';
+                if (!isAttempted && !hasSuspended) {
+                    statusBadgesHTML = `
+                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                            未着手
+                        </span>
+                    `;
+                } else if (isMastered) {
+                    statusBadgesHTML = `
+                        <span class="flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            <svg class="w-3 h-3 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            マスター済み
+                        </span>
+                    `;
+                } else {
+                    statusBadgesHTML = `
+                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-brand-50 text-brand-700 border border-brand-200">
+                            学習中
+                        </span>
+                    `;
+                }
+
+                const weakBadgeHTML = weakCount > 0
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200">残り苦手: ${weakCount}問</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-50 text-slate-400 border border-slate-200/70">残り苦手: 0問</span>`;
+
+                const mainBtnLabel = isAttempted ? 'もう一度解く' : '解いてみる';
+                const mainBtnStyle = isAttempted
+                    ? 'bg-white text-brand-700 border border-brand-300'
+                    : 'bg-brand-600 text-white border border-brand-600 shadow-2xs';
+
+                const card = document.createElement('div');
+                card.className = 'p-3.5 rounded-lg gl-card border-brand-200 transition-colors space-y-2.5';
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold text-brand-800">Section ${sec}</span>
+                                <span class="text-[10px] font-mono text-slate-400">No.${(sec - 1) * 10 + 1}〜${sec * 10}</span>
+                            </div>
+                            <h3 class="text-xs sm:text-sm font-bold text-slate-900 mt-0.5 m-0">${SECTION_TITLES[sec]}</h3>
+                        </div>
+                        <div class="flex flex-col items-end gap-1 shrink-0">
+                            ${statusBadgesHTML}
+                            ${weakBadgeHTML}
+                        </div>
+                    </div>
+
+                    ${hasSuspended ? `
+                        <div class="p-2 rounded bg-brand-50 border border-brand-200 flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-semibold text-brand-800 flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5 text-brand-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                一時保存あり（${storageState.suspendedSession.currentIndex + 1} / ${storageState.suspendedSession.questions.length}問目）
+                            </span>
+                            <button type="button" onclick="resumeSuspendedSession()" class="px-2.5 py-1 rounded bg-brand-600 text-white text-[11px] font-bold">
+                                再開する
+                            </button>
+                        </div>
+                    ` : ''}
+
+                    <div class="grid grid-cols-2 gap-2 pt-0.5">
+                        <button type="button" onclick="startSectionQuiz(${sec}, 'normal')" class="gl-btn py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 ${mainBtnStyle}">
+                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <polygon points="5 3 19 12 5 21 5 3"/>
+                            </svg>
+                            <span>${mainBtnLabel}</span>
+                        </button>
+                        <button type="button" onclick="startSectionQuiz(${sec}, 'weak-only')" ${weakCount === 0 ? 'disabled' : ''} class="gl-btn py-2 px-3 rounded-md text-xs font-bold flex items-center justify-center gap-1.5 bg-amber-50 text-amber-900 border border-amber-300 disabled:opacity-40 disabled:pointer-events-none">
+                            <svg class="w-3.5 h-3.5 text-amber-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                                <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                            </svg>
+                            <span>苦手のみ (${weakCount})</span>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(card);
+            }
+
+            document.getElementById('mastered-sections-count').textContent = masteredCount;
+        }
+
+        // =====================================================================
+        // 2. クイズ開始・出題ロジック
+        // =====================================================================
+        function startSectionQuiz(sectionId, mode) {
+            const secItems = QUIZ_DATA.filter(item => item.section === sectionId);
+            let targetQuestions = [];
+
+            if (mode === 'weak-only') {
+                targetQuestions = secItems.filter(item => storageState.weakIds.has(item.id));
+            } else {
+                targetQuestions = [...secItems];
+            }
+
+            if (targetQuestions.length === 0) return;
+
+            storageState.suspendedSession = null;
+            saveToLocalStorage();
+
+            activeSession = {
+                sectionId: sectionId,
+                mode: mode,
+                questions: targetQuestions,
+                currentIndex: 0,
+                isAnswerRevealed: false,
+                results: []
+            };
+
+            switchScreen('screen-quiz');
+            renderQuizQuestion();
+        }
+
+        function startAllWeakQuiz() {
+            const targetQuestions = QUIZ_DATA.filter(item => storageState.weakIds.has(item.id));
+            if (targetQuestions.length === 0) return;
+
+            storageState.suspendedSession = null;
+            saveToLocalStorage();
+
+            activeSession = {
+                sectionId: 'all-weak',
+                mode: 'all-weak',
+                questions: targetQuestions,
+                currentIndex: 0,
+                isAnswerRevealed: false,
+                results: []
+            };
+
+            switchScreen('screen-quiz');
+            renderQuizQuestion();
+        }
+
+        function resumeSuspendedSession() {
+            if (!storageState.suspendedSession) return;
+            activeSession = JSON.parse(JSON.stringify(storageState.suspendedSession));
+            activeSession.isAnswerRevealed = false;
+            switchScreen('screen-quiz');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const total = activeSession.questions.length;
+            const idx = activeSession.currentIndex;
+            const item = activeSession.questions[idx];
+            activeSession.isAnswerRevealed = false;
+
+            const pct = (idx / total) * 100;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+
+            const secBadge = document.getElementById('quiz-section-badge');
+            const modeBadge = document.getElementById('quiz-mode-badge');
+
+            if (activeSession.sectionId === 'all-weak') {
+                secBadge.textContent = '全セクション横断';
+                modeBadge.textContent = '苦手復習モード';
+                modeBadge.classList.remove('hidden');
+            } else {
+                secBadge.textContent = `Section ${activeSession.sectionId}`;
+                if (activeSession.mode === 'weak-only') {
+                    modeBadge.textContent = '苦手のみ';
+                    modeBadge.classList.remove('hidden');
+                } else {
+                    modeBadge.classList.add('hidden');
+                }
+            }
+
+            document.getElementById('quiz-progress-text').textContent = `${idx + 1} / ${total} 問目`;
+            document.getElementById('quiz-problem-text').textContent = item.desc;
+
+            const exampleEl = document.getElementById('quiz-example-text');
+            const escapedExample = escapeHTML(item.example);
+            exampleEl.innerHTML = escapedExample.replace(
+                '(____)',
+                '<span class="px-2 py-0.5 mx-0.5 rounded bg-white border border-brand-400 text-brand-700 font-mono font-bold text-xs tracking-wider shadow-2xs">(____)</span>'
+            );
+
+            const pill = document.getElementById('example-status-pill');
+            pill.textContent = '空欄補充';
+            pill.className = 'text-[10px] font-semibold px-2 py-0.5 rounded bg-white text-slate-500 border border-slate-200';
+
+            document.getElementById('answer-reveal-box').classList.add('hidden');
+            document.getElementById('controls-before-answer').classList.remove('hidden');
+            document.getElementById('controls-after-answer').classList.add('hidden');
+        }
+
+        function revealAnswer() {
+            if (activeSession.isAnswerRevealed) return;
+            activeSession.isAnswerRevealed = true;
+
+            const item = activeSession.questions[activeSession.currentIndex];
+
+            const exampleEl = document.getElementById('quiz-example-text');
+            const escapedExample = escapeHTML(item.example);
+            const escapedTerm = escapeHTML(item.term);
+            exampleEl.innerHTML = escapedExample.replace(
+                '(____)',
+                `<span class="px-2 py-0.5 mx-0.5 rounded bg-brand-600 text-white font-bold shadow-2xs">${escapedTerm}</span>`
+            );
+
+            const pill = document.getElementById('example-status-pill');
+            pill.textContent = '解答表示中';
+            pill.className = 'text-[10px] font-bold px-2 py-0.5 rounded bg-brand-600 text-white';
+
+            document.getElementById('answer-id-tag').textContent = `ID #${String(item.id).padStart(2, '0')}`;
+            document.getElementById('answer-term-text').textContent = item.term;
+            document.getElementById('answer-supp-text').textContent = item.supp;
+            document.getElementById('answer-reveal-box').classList.remove('hidden');
+
+            document.getElementById('controls-before-answer').classList.add('hidden');
+            document.getElementById('controls-after-answer').classList.remove('hidden');
+        }
+
+        function submitSelfEvaluation(isCorrect) {
+            const item = activeSession.questions[activeSession.currentIndex];
+
+            if (isCorrect) {
+                storageState.weakIds.delete(item.id);
+            } else {
+                storageState.weakIds.add(item.id);
+            }
+
+            activeSession.results.push({
+                item: item,
+                isCorrect: isCorrect
+            });
+
+            saveToLocalStorage();
+
+            if (activeSession.currentIndex < activeSession.questions.length - 1) {
+                activeSession.currentIndex++;
+                renderQuizQuestion();
+            } else {
+                finishQuizSession();
+            }
+        }
+
+        function finishQuizSession() {
+            document.getElementById('progress-bar').style.width = '100%';
+
+            if (typeof activeSession.sectionId === 'number') {
+                const sec = activeSession.sectionId;
+                storageState.attemptedSections.add(sec);
+
+                const secItems = QUIZ_DATA.filter(i => i.section === sec);
+                const remainingWeak = secItems.filter(i => storageState.weakIds.has(i.id));
+                if (remainingWeak.length === 0) {
+                    storageState.masteredSections.add(sec);
+                } else {
+                    storageState.masteredSections.delete(sec);
+                }
+            }
+
+            storageState.suspendedSession = null;
+            saveToLocalStorage();
+
+            renderResultScreen();
+        }
+
+        // =====================================================================
+        // 3. リザルト画面レンダリング
+        // =====================================================================
+        function renderResultScreen() {
+            switchScreen('screen-result');
+
+            const results = activeSession.results;
+            const total = results.length;
+            const correctCount = results.filter(r => r.isCorrect).length;
+            const wrongItems = results.filter(r => !r.isCorrect);
+
+            const secTitle = activeSession.sectionId === 'all-weak'
+                ? '全セクション苦手復習'
+                : `Section ${activeSession.sectionId}`;
+            document.getElementById('result-badge').textContent = `${secTitle} 完了`;
+            document.getElementById('result-correct-count').textContent = correctCount;
+            document.getElementById('result-total-count').textContent = total;
+
+            if (wrongItems.length === 0) {
+                document.getElementById('result-summary-msg').textContent = '全問正解です！この範囲の苦手単語はゼロになりました。';
+            } else {
+                document.getElementById('result-summary-msg').textContent = `「違った」と判定した ${wrongItems.length} 問を苦手リストに保存しました。`;
+            }
+
+            document.getElementById('result-weak-remaining').textContent = `今回の苦手: ${wrongItems.length}問`;
+
+            const listEl = document.getElementById('result-review-list');
+            listEl.innerHTML = results.map(r => {
+                const badge = r.isCorrect
+                    ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-800">◯ 合ってた</span>`
+                    : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800">✕ 違った（苦手登録）</span>`;
+
+                return `
+                    <div class="p-3 rounded-lg border ${r.isCorrect ? 'border-slate-200 bg-white' : 'border-rose-200 bg-rose-50/40'} space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-slate-900">${escapeHTML(r.item.term)}</span>
+                            ${badge}
+                        </div>
+                        <p class="text-[11px] text-slate-600 leading-relaxed m-0">${escapeHTML(r.item.desc)}</p>
+                    </div>
+                `;
+            }).join('');
+
+            const retryBtn = document.getElementById('btn-retry-weak-result');
+            const retryLabel = document.getElementById('btn-retry-label');
+            if (wrongItems.length > 0) {
+                retryBtn.disabled = false;
+                retryBtn.classList.remove('opacity-45', 'pointer-events-none');
+                retryLabel.textContent = `苦手のみ再挑戦 (${wrongItems.length}問)`;
+            } else {
+                retryBtn.disabled = true;
+                retryBtn.classList.add('opacity-45', 'pointer-events-none');
+                retryLabel.textContent = '苦手なし（完了）';
+            }
+        }
+
+        function retryCurrentWeak() {
+            const wrongQuestions = activeSession.results
+                .filter(r => !r.isCorrect)
+                .map(r => r.item);
+
+            if (wrongQuestions.length === 0) return;
+
+            activeSession = {
+                sectionId: activeSession.sectionId,
+                mode: 'weak-only',
+                questions: wrongQuestions,
+                currentIndex: 0,
+                isAnswerRevealed: false,
+                results: []
+            };
+
+            switchScreen('screen-quiz');
+            renderQuizQuestion();
+        }
+
+        // =====================================================================
+        // 4. 確実な中断・画面遷移機能
+        // =====================================================================
+        function openAbortModal() {
+            document.getElementById('modal-abort').classList.remove('hidden');
+        }
+
+        function closeAbortModal() {
+            document.getElementById('modal-abort').classList.add('hidden');
+        }
+
+        function handleAbortSaveAndExit() {
+            if (typeof activeSession.sectionId === 'number') {
+                storageState.suspendedSession = {
+                    sectionId: activeSession.sectionId,
+                    mode: activeSession.mode,
+                    questions: activeSession.questions,
+                    currentIndex: activeSession.currentIndex,
+                    results: activeSession.results
+                };
+                storageState.attemptedSections.add(activeSession.sectionId);
+                saveToLocalStorage();
+            }
+            closeAbortModal();
+            navigateToHome();
+        }
+
+        function handleAbortDiscardAndExit() {
+            storageState.suspendedSession = null;
+            saveToLocalStorage();
+
+            activeSession = {
+                sectionId: null,
+                mode: 'normal',
+                questions: [],
+                currentIndex: 0,
+                isAnswerRevealed: false,
+                results: []
+            };
+
+            closeAbortModal();
+            navigateToHome();
+        }
+
+        // =====================================================================
+        // 全50単語リファレンスモーダル
+        // =====================================================================
+        function openGlossaryModal() {
+            document.getElementById('glossary-search').value = '';
+            renderGlossaryList(QUIZ_DATA);
+            document.getElementById('modal-glossary').classList.remove('hidden');
+        }
+
+        function closeGlossaryModal() {
+            document.getElementById('modal-glossary').classList.add('hidden');
+        }
+
+        function filterGlossary() {
+            const q = document.getElementById('glossary-search').value.trim().toLowerCase();
+            if (!q) {
+                renderGlossaryList(QUIZ_DATA);
+                return;
+            }
+            const filtered = QUIZ_DATA.filter(item =>
+                item.term.toLowerCase().includes(q) ||
+                item.desc.toLowerCase().includes(q) ||
+                item.supp.toLowerCase().includes(q)
+            );
+            renderGlossaryList(filtered);
+        }
+
+        function renderGlossaryList(items) {
+            const container = document.getElementById('glossary-list');
+            if (items.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">一致する単語が見つかりませんでした。</div>`;
+                return;
+            }
+            container.innerHTML = items.map(item => {
+                const isWeak = storageState.weakIds.has(item.id);
+                return `
+                    <div class="p-3 rounded-lg border ${isWeak ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200 bg-slate-50/40'} space-y-1">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-brand-100 text-brand-800">Sec.${item.section}</span>
+                                <h4 class="text-xs font-bold text-slate-900 m-0">${escapeHTML(item.term)}</h4>
+                            </div>
+                            ${isWeak ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800">苦手</span>' : ''}
+                        </div>
+                        <p class="text-[11px] text-slate-800 leading-relaxed m-0"><span class="font-semibold">説明：</span>${escapeHTML(item.desc)}</p>
+                        <p class="text-[11px] text-slate-600 leading-relaxed m-0"><span class="font-semibold text-brand-700">補足：</span>${escapeHTML(item.supp)}</p>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        window.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
