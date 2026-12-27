@@ -5,10 +5,12 @@ const CACHE_VERSION = 'nutrition-v1';
 const PROJECTS = [
   {
     id: 'project-1',
-    title: 'Project 1',
+    title: '食品学マスタークイズ', // お好きな表示名に変更できます
     description: '栄養・食事管理 1',
     tag: '01',
-    // このフォルダ内でオフライン保存したい追加ファイルがあれば記載（index.htmlは自動なので不要）
-    assets: []
+    assets: [
+      'icon_pajamas.svg' // ◀ これを追記するとアイコンもオフライン保存されます
+    ]
   }
 ];
+
