@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Shadowing</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --text-main: #1f1e24;
+      --text-sub: #66656d;
+      --accent: #7144c6;
+      --accent-soft: #f3eefc;
+      --border: #e6e4ec;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      padding: env(safe-area-inset-top, 24px) 20px 40px;
+      line-height: 1.6;
+    }
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    header {
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 4px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:active {
+      transform: scale(0.98);
+      border-color: var(--accent);
+    }
+    .card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-sub);
+      margin-top: 2px;
+    }
+    .arrow {
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .status {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="eyebrow">Audio Practice</div>
+      <h1>Shadowing</h1>
+      <p class="subtitle">練習するプロジェクトを選択してください</p>
+    </header>
+
+    <main id="project-list" class="grid"></main>
+
+    <p id="offline-status" class="status">オフライン準備を確認中...</p>
+  </div>
+
+  <script src="./projects.js"></script>
+  <script>
+    // 1. projects.js の内容からカードを自動生成
+    const listEl = document.getElementById('project-list');
+    PROJECTS.forEach((p) => {
+      const a = document.createElement('a');
+      a.className = 'card';
+      a.href = `./${p.id}/`;
+      a.innerHTML = `
+        <div class="card-left">
+          <div class="badge">${p.tag}</div>
+          <div>
+            <div class="card-title">${p.title}</div>
+            <div class="card-desc">${p.description}</div>
+          </div>
+        </div>
+        <div class="arrow">→</div>
+      `;
+      listEl.appendChild(a);
+    });
+
+    // 2. 統合 Service Worker の登録
+    const statusEl = document.getElementById('offline-status');
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').then(() => {
+        statusEl.textContent = 'オフライン利用可能';
+      }).catch(() => {
+        statusEl.textContent = 'オフライン設定エラー';
+      });
+    }
+  </script>
+</body>
+</html>
