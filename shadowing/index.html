@@ -115,6 +115,8 @@
   </style>
 </head>
 <body>
+  <a href="../" style="display:inline-block; margin:12px 16px; padding:6px 12px; background:#f3eefc; color:#7144c6; text-decoration:none; border-radius:8px; font-size:13px; font-weight:600;">← 一覧へ戻る</a>
+
   <div class="container">
     <header>
       <div class="eyebrow">Audio Practice</div>
@@ -150,13 +152,6 @@
 
     // 2. 統合 Service Worker の登録
     const statusEl = document.getElementById('offline-status');
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(() => {
-        statusEl.textContent = 'オフライン利用可能';
-      }).catch(() => {
-        statusEl.textContent = 'オフライン設定エラー';
-      });
-    }
   </script>
 </body>
 </html>
