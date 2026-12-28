@@ -130,7 +130,7 @@
   <script src="./projects.js"></script>
   <script>
     const listEl = document.getElementById('project-list');
-    const items = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+    const items = typeof PROJECTS !== 'undefined' && Array.isArray(PROJECTS) ? PROJECTS : [];
 
     items.forEach((p) => {
       const a = document.createElement('a');
