@@ -18,7 +18,7 @@
       --accent-soft: #eaf5ef;
       --border: #e4eae6;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
       background-color: var(--bg);
@@ -130,30 +130,57 @@
   <script src="./projects.js"></script>
   <script>
     const listEl = document.getElementById('project-list');
-    PROJECTS.forEach((p) => {
+    const items = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
+
+    items.forEach((p) => {
       const a = document.createElement('a');
       a.className = 'card';
-      a.href = `./${p.id}/`;
-      a.innerHTML = `
-        <div class="card-left">
-          <div class="badge">${p.tag}</div>
-          <div>
-            <div class="card-title">${p.title}</div>
-            <div class="card-desc">${p.description}</div>
-          </div>
-        </div>
-        <div class="arrow">→</div>
-      `;
+      a.href = `./${encodeURIComponent(p.id)}/`;
+
+      const left = document.createElement('div');
+      left.className = 'card-left';
+
+      const badge = document.createElement('div');
+      badge.className = 'badge';
+      badge.textContent = p.tag ?? '';
+
+      const textWrap = document.createElement('div');
+      const title = document.createElement('div');
+      title.className = 'card-title';
+      title.textContent = p.title ?? '';
+
+      const desc = document.createElement('div');
+      desc.className = 'card-desc';
+      desc.textContent = p.description ?? '';
+
+      textWrap.append(title, desc);
+      left.append(badge, textWrap);
+
+      const arrow = document.createElement('div');
+      arrow.className = 'arrow';
+      arrow.textContent = '→';
+
+      a.append(left, arrow);
       listEl.appendChild(a);
     });
 
     const statusEl = document.getElementById('offline-status');
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').then(() => {
-        statusEl.textContent = 'オフライン利用可能';
-      }).catch(() => {
-        statusEl.textContent = 'オフライン設定エラー';
-      });
+      navigator.serviceWorker.register('./sw.js')
+        .then((reg) => {
+          reg.update().catch(() => {});
+          return navigator.serviceWorker.ready;
+        })
+        .then(() => {
+          statusEl.textContent = navigator.onLine
+            ? 'オフライン利用可能（準備完了）'
+            : 'オフラインモードで表示中';
+        })
+        .catch(() => {
+          statusEl.textContent = 'オフライン設定エラー';
+        });
+    } else {
+      statusEl.textContent = 'このブラウザはオフライン保存に未対応です';
     }
   </script>
 </body>
