@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>英語脳シャドーイング</title>
+
+  <!-- PWA Manifest & iOS Safari Web App Meta Tags -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#292961" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="英語脳シャドーイング" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <style>
+    :root {
+      --gl-indigo-900: #292961;
+      --gl-indigo-700: #3d3d85;
+      --gl-blue-500: #1f75cb;
+      --gl-blue-600: #1068bf;
+      --gl-blue-50: #e9f3fc;
+      --gl-blue-100: #cbe2f9;
+      --gl-green-500: #108548;
+      --gl-green-50: #ecf4ee;
+      --gl-amber-500: #ab6100;
+      --gl-amber-50: #fdf1dd;
+      --gl-gray-900: #1f1e24;
+      --gl-gray-700: #4c4b51;
+      --gl-gray-500: #737278;
+      --gl-gray-300: #bfbfbf;
+      --gl-gray-200: #dcdcde;
+      --gl-gray-100: #ececef;
+      --gl-gray-50: #fbfafd;
+      --gl-white: #ffffff;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--gl-indigo-900);
+      color: var(--gl-gray-900);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: var(--gl-white);
+      border-left: 1px solid var(--gl-gray-200);
+      border-right: 1px solid var(--gl-gray-200);
+    }
+
+    /* Top Header (GitLab Pajamas Dark Indigo + iOS Safe Area) */
+    .top-header {
+      flex-shrink: 0;
+      background-color: var(--gl-indigo-900);
+      color: var(--gl-white);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      border-bottom: 1px solid var(--gl-indigo-700);
+    }
+
+    .header-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      background: #f3eefc;
+      color: #7144c6;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .back-link:active {
+      transform: scale(0.96);
+    }
+
+    .app-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .offline-badge {
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background-color: rgba(16, 133, 72, 0.32);
+      color: #b8f2cf;
+      border: 1px solid rgba(184, 242, 207, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .offline-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #4ade80;
+    }
+
+    .progress-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: var(--gl-white);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .voice-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .voice-select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .voice-label {
+      font-size: 11px;
+      color: #d0d0e8;
+      font-weight: 500;
+    }
+
+    .voice-select {
+      width: 100%;
+      height: 30px;
+      padding: 0 8px;
+      font-size: 12px;
+      color: var(--gl-gray-900);
+      background-color: var(--gl-white);
+      border: 1px solid var(--gl-gray-300);
+      border-radius: 4px;
+      outline: none;
+      text-overflow: ellipsis;
+    }
+
+    .voice-select:focus {
+      border-color: var(--gl-blue-500);
+      box-shadow: 0 0 0 2px rgba(31, 117, 203, 0.35);
+    }
+
+    /* Main Scrollable Phrase List */
+    .phrase-list-container {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 10px 12px;
+      background-color: var(--gl-gray-50);
+      scroll-behavior: smooth;
+    }
+
+    .phrase-card {
+      position: relative;
+      background-color: var(--gl-white);
+      border: 1px solid var(--gl-gray-200);
+      border-radius: 6px;
+      padding: 10px 42px 10px 12px;
+      margin-bottom: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.2s ease;
+      cursor: pointer;
+    }
+
+    .phrase-card:last-child {
+      margin-bottom: 4px;
+    }
+
+    .phrase-card.active {
+      background-color: var(--gl-blue-50);
+      border-color: var(--gl-blue-500);
+      box-shadow: inset 3px 0 0 var(--gl-blue-500);
+    }
+
+    .phrase-card.mastered {
+      background-color: var(--gl-gray-100);
+      border-color: var(--gl-gray-200);
+      opacity: 0.58;
+    }
+
+    .phrase-card.mastered .ja-text,
+    .phrase-card.mastered .en-text {
+      text-decoration: line-through;
+      color: var(--gl-gray-500);
+    }
+
+    .phrase-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+
+    .phrase-num {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--gl-gray-500);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phase-pill {
+      display: none;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
+    .phrase-card.active .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .phase-pill.ja {
+      background-color: var(--gl-blue-100);
+      color: var(--gl-blue-600);
+    }
+
+    .phase-pill.pause {
+      background-color: var(--gl-amber-50);
+      color: var(--gl-amber-500);
+      border: 1px solid #f5d298;
+    }
+
+    .phase-pill.en {
+      background-color: var(--gl-green-50);
+      color: var(--gl-green-500);
+      border: 1px solid #b8dec2;
+    }
+
+    .ja-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gl-gray-900);
+      margin-bottom: 4px;
+      line-height: 1.45;
+    }
+
+    .en-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .en-text {
+      font-size: 13.5px;
+      color: var(--gl-gray-700);
+      line-height: 1.45;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
+
+    .phrase-card.active .en-text {
+      color: var(--gl-gray-900);
+      font-weight: 500;
+    }
+
+    .en-text.blurred {
+      filter: blur(5px);
+      user-select: none;
+      opacity: 0.7;
+    }
+
+    .brain-indicator {
+      display: none;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--gl-amber-50);
+      color: var(--gl-amber-500);
+      border: 1px solid #f5d298;
+      animation: brainPulse 0.9s infinite ease-in-out;
+    }
+
+    .brain-indicator.visible {
+      display: inline-flex;
+    }
+
+    @keyframes brainPulse {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.55;
+      }
+      50% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+    }
+
+    /* Mastered Checkmark Button */
+    .check-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      border: 1px solid var(--gl-gray-300);
+      background-color: var(--gl-white);
+      color: var(--gl-gray-500);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .check-btn:hover {
+      border-color: var(--gl-gray-500);
+      background-color: var(--gl-gray-50);
+    }
+
+    .check-btn.checked {
+      background-color: var(--gl-green-500);
+      border-color: var(--gl-green-500);
+      color: var(--gl-white);
+    }
+
+    /* Fixed Bottom Control Bar */
+    .bottom-bar {
+      flex-shrink: 0;
+      background-color: var(--gl-white);
+      border-top: 1px solid var(--gl-gray-200);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      min-height: 20px;
+    }
+
+    .status-text {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gl-gray-700);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--gl-gray-300);
+      flex-shrink: 0;
+    }
+
+    .status-dot.ja { background-color: var(--gl-blue-500); }
+    .status-dot.pause { background-color: var(--gl-amber-500); animation: brainPulse 0.9s infinite; }
+    .status-dot.en { background-color: var(--gl-green-500); }
+
+    .pause-bar-wrap {
+      width: 84px;
+      height: 6px;
+      background-color: var(--gl-gray-100);
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .pause-bar-wrap.visible {
+      opacity: 1;
+    }
+
+    .pause-bar-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--gl-amber-500);
+      transition: width 0.08s linear;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .play-btn {
+      flex: 1;
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--gl-blue-600);
+      background-color: var(--gl-blue-500);
+      color: var(--gl-white);
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .play-btn:hover {
+      background-color: var(--gl-blue-600);
+    }
+
+    .play-btn.playing {
+      background-color: var(--gl-gray-900);
+      border-color: var(--gl-gray-900);
+    }
+
+    .reset-btn {
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 4px;
+      border: 1px solid var(--gl-gray-300);
+      background-color: var(--gl-white);
+      color: var(--gl-gray-700);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .reset-btn:hover {
+      background-color: var(--gl-gray-50);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="top-header">
+      <div class="header-top-row">
+        <div class="title-group">
+          <a href="../" class="back-link">← 一覧</a>
+          <div class="app-title">
+            <span>英語脳シャドーイング</span>
+          </div>
+        </div>
+        <div class="header-badges">
+          <span class="offline-badge" id="pwaBadge" title="Service Workerによるオフラインキャッシュ状態">
+            <span class="offline-dot"></span>
+            <span id="pwaStatusText">PWA準備中</span>
+          </span>
+          <span class="progress-badge" id="masteredCount">覚えた: 0 / 21</span>
+        </div>
+      </div>
+      <div class="voice-controls">
+        <div class="voice-select-group">
+          <label class="voice-label" for="jaVoiceSelect">🇯🇵 日本語の声</label>
+          <select id="jaVoiceSelect" class="voice-select"></select>
+        </div>
+        <div class="voice-select-group">
+          <label class="voice-label" for="enVoiceSelect">🇺🇸 英語の声</label>
+          <select id="enVoiceSelect" class="voice-select"></select>
+        </div>
+      </div>
+    </header>
+
+    <!-- Phrase List -->
+    <main class="phrase-list-container" id="phraseList"></main>
+
+    <!-- Fixed Bottom Control Bar -->
+    <footer class="bottom-bar">
+      <div class="status-strip">
+        <div class="status-text" id="statusText">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusLabel">待機中 — 再生ボタンまたはフレーズをタップ</span>
+        </div>
+        <div class="pause-bar-wrap" id="pauseBarWrap">
+          <div class="pause-bar-fill" id="pauseBarFill"></div>
+        </div>
+      </div>
+      <div class="controls-row">
+        <button type="button" class="play-btn" id="playToggleBtn">
+          <svg id="playIcon" width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M4 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4 12.75v-10Z"/>
+          </svg>
+          <span id="playBtnLabel">ループ再生を開始</span>
+        </button>
+        <button type="button" class="reset-btn" id="resetMasteredBtn" title="チェック状態をリセット">全解除</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Service Worker Status (Registered at ../sw.js via shadowing portal)
+    const pwaStatusText = document.getElementById("pwaStatusText");
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.ready
+        .then(() => {
+          pwaStatusText.textContent = navigator.onLine ? "オフライン可" : "オフライン中";
+        })
+        .catch(() => {
+          pwaStatusText.textContent = "PWA待機";
+        });
+    } else {
+      pwaStatusText.textContent = "通常表示";
+    }
+
+    // 2. Phrase Dataset (Project 3)
+    const PHRASES = [
+      { id: 1, en: "So, I’ve been planning to go abroad next spring, and I realized something today.", ja: "実は来年の春に海外へ行く計画を立てていて、今日ふとあることに気づいたんです。" },
+      { id: 2, en: "Usually, people start with a clear goal and then figure out how to get there, right?", ja: "普通は明確な目標を決めてから、そこに至るプロセスを考えますよね？" },
+      { id: 3, en: "But in my case, to be honest, I don't really know what my actual goal is—I just know that I want to go abroad.", ja: "でも私の場合、正直に言うと本当の目標が何かよく分からなくて、ただ海外に行きたいという気持ちがあるだけなんです。" },
+      { id: 4, en: "Normally, if you have a specific purpose—like wanting to study abroad—you might go visit the area first to see what it's like.", ja: "通常、留学したいなどの具体的な目的があれば、どのような雰囲気か確かめるためにまず現地を訪問するかもしれません。" },
+      { id: 5, en: "In that case, because you have a clear purpose, how you spend your time there naturally changes.", ja: "その場合、明確な目的があるからこそ、現地での時間の過ごし方も自然と変わってきます。" },
+      { id: 6, en: "You might apply to a school or reach out to people who’ve done it before to hear their experiences.", ja: "学校に応募したり、経験者の先輩に連絡を取って体験談を聞いたりするでしょう。" },
+      { id: 7, en: "But for me right now, like I said, I don't really have a clear goal; I just have this strong urge to go overseas.", ja: "でも今の私には、言った通り明確な目標はなく、ただ海外に行きたいという強い衝動があるだけです。" },
+      { id: 8, en: "So I guess it makes sense that I’m struggling to figure out what I actually want to do once I get there.", ja: "だから、向こうに着いてから実際に何がしたいのか分からず悩むのも当然かもしれません。" },
+      { id: 9, en: "When I try to think about my reasons, things come to mind—like wanting to broaden my future options or speak fluent English.", ja: "理由を考えようとすると、将来の選択肢を広げたいとか、英語をペラペラ話せるようになりたいといったことが思い浮かびます。" },
+      { id: 10, en: "But none of them feel like a solid, hit-the-nail-on-the-head kind of purpose.", ja: "しかし、どれもしっくりくる決定的な目的とは思えないのです。" },
+      { id: 11, en: "Of course, ideally, I’d love to stay there long-term, but I honestly don't think I have the bandwidth right now to study like crazy and get into a university.", ja: "当然、理想を言えば長期滞在したいですが、今猛勉強して大学に入るほどの余裕や体力は正直ないと思っています。" },
+      { id: 12, en: "Part of me wonders if it’s wrong to go abroad with such a half-hearted mindset...", ja: "こんな中途半端な気持ちで海外に行くのは間違っているのかなと迷う気持ちもあります..." },
+      { id: 13, en: "But what I kind of landed on is that, if I were to set a goal right now, it might be best to align everything with what I want to do after coming back—specifically, working in Japan using English.", ja: "でも辿り着いた結論として、もし今目標を設定するなら、帰国後にしたいこと、具体的には「英語を使って日本で働くこと」にすべてを合わせるのが一番良いかもしれないということです。" },
+      { id: 14, en: "For example, combining my past experience in food product development with English—focusing on things like local food initiatives, the slow food movement, commercializing non-standard produce, or fermented foods—feels like it could lead to a really good career move.", ja: "例えば、これまでの食品商品開発の経験と英語を組み合わせ、地域食の取り組み / スローフード運動 / 規格外農産物の商品化 / 発酵食品などに焦点を当てることが、本当に良いキャリアチェンジにつながる気がしています。" },
+      { id: 15, en: "If I build my plan around working in food product development using English, then my main focus over there should probably just be gaining food-related experience and improving my English skills.", ja: "英語を使った食品商品開発の仕事を中心にプランを立てるなら、現地での主なフォーカスは食関連の経験を積むことと英語力を伸ばすことになります。" },
+      { id: 16, en: "Maybe I could do an internship at a local Japanese-related company.", ja: "現地の日本関連企業でインターンシップをするのもいいかもしれません。" },
+      { id: 17, en: "If I do an internship, a company that distributes Japanese food locally seems like the best fit.", ja: "もしインターンをするなら、現地の日本食卸売・流通会社が一番合いそうです。" },
+      { id: 18, en: "That way, I can get a feel for what kind of local demand there is for Japanese food, which would help me down the road if I want to export Japanese food from Japan, because I'll know what actually sells.", ja: "そうすれば日本食にどんな現地需要があるかを掴むことができ、将来的に日本から食品を輸出したいと思ったとき、実際に何が売れるのかが分かって役立つからです。" },
+      { id: 19, en: "On the flip side, if I want to bring foreign products into Japan after I return, it might be good to get a feel for the latest trends overseas—though I'm not entirely sure where to look for that yet.", ja: "逆に、帰国後に海外の商品を日本に輸入・展開したいなら、海外の最新トレンドの感覚を掴んでおくのも良いでしょう（どこを探せばいいかはまだよく分かりませんが）。" },
+      { id: 20, en: "If an internship doesn't work out, maybe doing a work exchange somewhere that processes farm-grown ingredients could be cool too.", ja: "もしインターンが上手くいかなければ、農産物を加工している場所でワークエクスチェンジ（ボランティア労働）をするのも面白いかもしれません。" },
+      { id: 21, en: "I don't know... I’ve been overthinking all of this, but honestly, I guess I’m still figuring it out.", ja: "どうだろう... 色々考えすぎてしまっていますが、正直、まだ模索中というところです。" }
+    ];
+
+    const VOICE_BLACKLIST = [
+      "Bad News", "Good News", "Whisper", "Zarvox", "Hysterical", "Jester",
+      "Albert", "Bells", "Boing", "Bubbles", "Cellos", "Deranged", "Fred",
+      "Junior", "Kathy", "Organ", "Princess", "Ralph", "Superstar", "Trinoids",
+      "Wobble", "Bahh"
+    ];
+
+    const STORAGE_KEY = "mai_offline_shadowing_pj3_mastered_v1";
+    const VOICE_PREF_KEY = "mai_offline_shadowing_voices_v1";
+    let masteredIds = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    let isPlaying = false;
+    let currentIndex = 0;
+    let currentPhase = "idle"; // "idle" | "ja" | "pause" | "en"
+    let runToken = 0;
+    let pauseTimer = null;
+    let progressInterval = null;
+    let wakeLock = null;
+
+    let jaVoices = [];
+    let enVoices = [];
+
+    const phraseListEl = document.getElementById("phraseList");
+    const jaSelectEl = document.getElementById("jaVoiceSelect");
+    const enSelectEl = document.getElementById("enVoiceSelect");
+    const playToggleBtn = document.getElementById("playToggleBtn");
+    const playBtnLabel = document.getElementById("playBtnLabel");
+    const playIcon = document.getElementById("playIcon");
+    const resetMasteredBtn = document.getElementById("resetMasteredBtn");
+    const masteredCountEl = document.getElementById("masteredCount");
+    const statusLabelEl = document.getElementById("statusLabel");
+    const statusDotEl = document.getElementById("statusDot");
+    const pauseBarWrapEl = document.getElementById("pauseBarWrap");
+    const pauseBarFillEl = document.getElementById("pauseBarFill");
+
+    // Keep screen awake during active practice on iOS Safari
+    async function requestWakeLock() {
+      try {
+        if ("wakeLock" in navigator && !wakeLock) {
+          wakeLock = await navigator.wakeLock.request("screen");
+          wakeLock.addEventListener("release", () => { wakeLock = null; });
+        }
+      } catch (_) {}
+    }
+
+    function releaseWakeLock() {
+      if (wakeLock) {
+        wakeLock.release().catch(() => {});
+        wakeLock = null;
+      }
+    }
+
+    function isBlacklisted(voice) {
+      return VOICE_BLACKLIST.some(bad => voice.name.toLowerCase().includes(bad.toLowerCase()));
+    }
+
+    function scoreJaVoice(v) {
+      let s = 0;
+      const n = v.name.toLowerCase();
+      if (n.includes("premium")) s += 50;
+      if (n.includes("enhanced")) s += 40;
+      if (n.includes("kyoko")) s += 30;
+      if (n.includes("otoya")) s += 25;
+      if (n.includes("google 日本語")) s += 20;
+      if (v.localService) s += 15;
+      return s;
+    }
+
+    function scoreEnVoice(v) {
+      let s = 0;
+      const n = v.name.toLowerCase();
+      if (n.includes("premium")) s += 60;
+      if (n.includes("enhanced")) s += 50;
+      if (n.includes("samantha")) s += 40;
+      if (n.includes("google us english")) s += 35;
+      if (n.includes("ava") || n.includes("allison") || n.includes("alex") || n.includes("daniel")) s += 25;
+      if (v.lang === "en-US") s += 15;
+      if (v.localService) s += 15;
+      return s;
+    }
+
+    function populateVoices() {
+      const allVoices = window.speechSynthesis.getVoices().filter(v => !isBlacklisted(v));
+      jaVoices = allVoices
+        .filter(v => v.lang.toLowerCase().startsWith("ja"))
+        .sort((a, b) => scoreJaVoice(b) - scoreJaVoice(a));
+
+      enVoices = allVoices
+        .filter(v => v.lang.toLowerCase().startsWith("en"))
+        .sort((a, b) => scoreEnVoice(b) - scoreEnVoice(a));
+
+      const savedPrefs = JSON.parse(localStorage.getItem(VOICE_PREF_KEY) || "{}");
+
+      jaSelectEl.innerHTML = jaVoices.length
+        ? jaVoices.map((v, i) => `<option value="${i}">${v.name}</option>`).join("")
+        : `<option value="">標準日本語音声</option>`;
+
+      enSelectEl.innerHTML = enVoices.length
+        ? enVoices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join("")
+        : `<option value="">標準英語音声</option>`;
+
+      if (savedPrefs.jaName) {
+        const idx = jaVoices.findIndex(v => v.name === savedPrefs.jaName);
+        if (idx >= 0) jaSelectEl.value = String(idx);
+      }
+      if (savedPrefs.enName) {
+        const idx = enVoices.findIndex(v => v.name === savedPrefs.enName);
+        if (idx >= 0) enSelectEl.value = String(idx);
+      }
+    }
+
+    jaSelectEl.addEventListener("change", () => {
+      const v = jaVoices[Number(jaSelectEl.value)];
+      const prefs = JSON.parse(localStorage.getItem(VOICE_PREF_KEY) || "{}");
+      if (v) prefs.jaName = v.name;
+      localStorage.setItem(VOICE_PREF_KEY, JSON.stringify(prefs));
+    });
+
+    enSelectEl.addEventListener("change", () => {
+      const v = enVoices[Number(enSelectEl.value)];
+      const prefs = JSON.parse(localStorage.getItem(VOICE_PREF_KEY) || "{}");
+      if (v) prefs.enName = v.name;
+      localStorage.setItem(VOICE_PREF_KEY, JSON.stringify(prefs));
+    });
+
+    if ("speechSynthesis" in window) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    function sanitizeForSpeech(text, lang) {
+      if (lang === "ja") {
+        return text.replace(/\s*\/\s*/g, "、");
+      }
+      return text.replace(/\s*\/\s*/g, ", ");
+    }
+
+    function renderPhrases() {
+      phraseListEl.innerHTML = PHRASES.map((p, idx) => {
+        const isMastered = masteredIds.has(p.id);
+        return `
+          <div class="phrase-card ${isMastered ? "mastered" : ""}" data-index="${idx}" id="card-${idx}">
+            <div class="phrase-meta">
+              <span class="phrase-num">#${String(p.id).padStart(2, "0")}</span>
+              <span class="phase-pill" id="pill-${idx}"></span>
+            </div>
+            <div class="ja-text">${escapeHtml(p.ja)}</div>
+            <div class="en-row">
+              <span class="brain-indicator" id="brain-${idx}" aria-label="考える時間">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/>
+                  <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/>
+                </svg>
+              </span>
+              <div class="en-text" id="en-${idx}">${escapeHtml(p.en)}</div>
+            </div>
+            <button type="button" class="check-btn ${isMastered ? "checked" : ""}" data-id="${p.id}" aria-label="覚えた切り替え">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5"/>
+              </svg>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      updateMasteredCounter();
+      syncActiveVisuals();
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function updateMasteredCounter() {
+      masteredCountEl.textContent = `覚えた: ${masteredIds.size} / ${PHRASES.length}`;
+    }
+
+    function syncActiveVisuals() {
+      PHRASES.forEach((p, idx) => {
+        const card = document.getElementById(`card-${idx}`);
+        const pill = document.getElementById(`pill-${idx}`);
+        const enEl = document.getElementById(`en-${idx}`);
+        const brainEl = document.getElementById(`brain-${idx}`);
+        if (!card) return;
+
+        const isActive = isPlaying && idx === currentIndex;
+        card.classList.toggle("active", isActive);
+
+        if (isActive && currentPhase === "ja") {
+          pill.className = "phase-pill ja";
+          pill.textContent = "日本語再生中";
+          enEl.classList.add("blurred");
+          brainEl.classList.remove("visible");
+        } else if (isActive && currentPhase === "pause") {
+          pill.className = "phase-pill pause";
+          pill.textContent = "英語を考え中...";
+          enEl.classList.add("blurred");
+          brainEl.classList.add("visible");
+        } else if (isActive && currentPhase === "en") {
+          pill.className = "phase-pill en";
+          pill.textContent = "英語再生中";
+          enEl.classList.remove("blurred");
+          brainEl.classList.remove("visible");
+        } else {
+          pill.className = "phase-pill";
+          pill.textContent = "";
+          enEl.classList.remove("blurred");
+          brainEl.classList.remove("visible");
+        }
+      });
+
+      statusDotEl.className = "status-dot";
+      pauseBarWrapEl.classList.remove("visible");
+
+      if (!isPlaying) {
+        statusLabelEl.textContent = "停止中 — 再生ボタンまたはフレーズをタップ";
+      } else if (currentPhase === "ja") {
+        statusDotEl.classList.add("ja");
+        statusLabelEl.textContent = `#${PHRASES[currentIndex].id} 日本語を読み上げ中...`;
+      } else if (currentPhase === "pause") {
+        statusDotEl.classList.add("pause");
+        statusLabelEl.textContent = `#${PHRASES[currentIndex].id} 英語を頭で考えてみましょう...`;
+        pauseBarWrapEl.classList.add("visible");
+      } else if (currentPhase === "en") {
+        statusDotEl.classList.add("en");
+        statusLabelEl.textContent = `#${PHRASES[currentIndex].id} ネイティブ英語を読み上げ中...`;
+      }
+    }
+
+    function scrollToCard(idx) {
+      const card = document.getElementById(`card-${idx}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    function clearTimers() {
+      if (pauseTimer) {
+        clearTimeout(pauseTimer);
+        pauseTimer = null;
+      }
+      if (progressInterval) {
+        clearInterval(progressInterval);
+        progressInterval = null;
+      }
+      pauseBarFillEl.style.width = "0%";
+    }
+
+    function stopPlayback() {
+      runToken++;
+      isPlaying = false;
+      currentPhase = "idle";
+      clearTimers();
+      releaseWakeLock();
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      playToggleBtn.classList.remove("playing");
+      playBtnLabel.textContent = "ループ再生を開始";
+      playIcon.innerHTML = `<path d="M4 2.75a.75.75 0 0 1 1.14-.64l8 5a.75.75 0 0 1 0 1.28l-8 5A.75.75 0 0 1 4 12.75v-10Z"/>`;
+      syncActiveVisuals();
+    }
+
+    function findNextUnmasteredIndex(startIdx) {
+      const total = PHRASES.length;
+      for (let offset = 0; offset < total; offset++) {
+        const candidate = (startIdx + offset) % total;
+        if (!masteredIds.has(PHRASES[candidate].id)) {
+          return candidate;
+        }
+      }
+      return -1;
+    }
+
+    function speakText(text, lang, voiceObj, token) {
+      return new Promise((resolve) => {
+        if (!("speechSynthesis" in window) || token !== runToken) {
+          resolve(false);
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(sanitizeForSpeech(text, lang));
+        utter.lang = lang === "ja" ? "ja-JP" : "en-US";
+        utter.rate = 1.0;
+        if (voiceObj) {
+          utter.voice = voiceObj;
+        }
+
+        let settled = false;
+        const finish = (ok) => {
+          if (!settled) {
+            settled = true;
+            resolve(ok);
+          }
+        };
+
+        // Safety fallback timeout in case iOS Safari drops onend event
+        const fallbackMs = Math.max(4000, text.length * 160 + 2500);
+        const safetyTimer = setTimeout(() => finish(true), fallbackMs);
+
+        utter.onend = () => {
+          clearTimeout(safetyTimer);
+          finish(true);
+        };
+        utter.onerror = () => {
+          clearTimeout(safetyTimer);
+          finish(true);
+        };
+
+        window.speechSynthesis.speak(utter);
+      });
+    }
+
+    function waitThinkingTime(durationMs, token) {
+      return new Promise((resolve) => {
+        const start = performance.now();
+        pauseBarFillEl.style.width = "0%";
+
+        progressInterval = setInterval(() => {
+          if (token !== runToken) {
+            clearTimers();
+            return;
+          }
+          const elapsed = performance.now() - start;
+          const pct = Math.min(100, (elapsed / durationMs) * 100);
+          pauseBarFillEl.style.width = `${pct}%`;
+        }, 60);
+
+        pauseTimer = setTimeout(() => {
+          clearTimers();
+          resolve(token === runToken);
+        }, durationMs);
+      });
+    }
+
+    async function runLoop(startIdx) {
+      const token = ++runToken;
+      isPlaying = true;
+      requestWakeLock();
+      playToggleBtn.classList.add("playing");
+      playBtnLabel.textContent = "一時停止";
+      playIcon.innerHTML = `<rect x="3.5" y="2.5" width="3" height="11" rx="0.75"/><rect x="9.5" y="2.5" width="3" height="11" rx="0.75"/>`;
+
+      let idx = startIdx;
+
+      while (isPlaying && token === runToken) {
+        const validIdx = findNextUnmasteredIndex(idx);
+        if (validIdx === -1) {
+          stopPlayback();
+          statusLabelEl.textContent = "すべてのフレーズを「覚えた」にチェック済みです！";
+          return;
+        }
+
+        currentIndex = validIdx;
+        const item = PHRASES[currentIndex];
+        scrollToCard(currentIndex);
+
+        // Step 1: Japanese
+        currentPhase = "ja";
+        syncActiveVisuals();
+        const selectedJaVoice = jaVoices[Number(jaSelectEl.value)] || null;
+        await speakText(item.ja, "ja", selectedJaVoice, token);
+        if (token !== runToken || !isPlaying) return;
+
+        // Step 2: Thinking Pause
+        currentPhase = "pause";
+        syncActiveVisuals();
+        const pauseDuration = Math.max(1200, item.en.length * 70 + 600);
+        await waitThinkingTime(pauseDuration, token);
+        if (token !== runToken || !isPlaying) return;
+
+        // Step 3: Native English
+        currentPhase = "en";
+        syncActiveVisuals();
+        const selectedEnVoice = enVoices[Number(enSelectEl.value)] || null;
+        await speakText(item.en, "en", selectedEnVoice, token);
+        if (token !== runToken || !isPlaying) return;
+
+        await waitThinkingTime(350, token);
+        if (token !== runToken || !isPlaying) return;
+
+        idx = (currentIndex + 1) % PHRASES.length;
+      }
+    }
+
+    // Event Listeners
+    playToggleBtn.addEventListener("click", () => {
+      if (isPlaying) {
+        stopPlayback();
+      } else {
+        runLoop(currentIndex);
+      }
+    });
+
+    phraseListEl.addEventListener("click", (e) => {
+      const checkBtn = e.target.closest(".check-btn");
+      if (checkBtn) {
+        e.stopPropagation();
+        const id = Number(checkBtn.dataset.id);
+        if (masteredIds.has(id)) {
+          masteredIds.delete(id);
+        } else {
+          masteredIds.add(id);
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+        const card = checkBtn.closest(".phrase-card");
+        card.classList.toggle("mastered", masteredIds.has(id));
+        checkBtn.classList.toggle("checked", masteredIds.has(id));
+        updateMasteredCounter();
+
+        if (isPlaying && PHRASES[currentIndex].id === id && masteredIds.has(id)) {
+          const nextIdx = (currentIndex + 1) % PHRASES.length;
+          clearTimers();
+          if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+          runLoop(nextIdx);
+        }
+        return;
+      }
+
+      const card = e.target.closest(".phrase-card");
+      if (card) {
+        const clickedIdx = Number(card.dataset.index);
+        clearTimers();
+        if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+        runLoop(clickedIdx);
+      }
+    });
+
+    resetMasteredBtn.addEventListener("click", () => {
+      masteredIds.clear();
+      localStorage.setItem(STORAGE_KEY, "[]");
+      renderPhrases();
+    });
+
+    renderPhrases();
+  </script>
+</body>
+</html>
