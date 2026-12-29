@@ -5,21 +5,21 @@ const CACHE_VERSION = 'nutrition-v2';
 const PROJECTS = [
   {
     id: 'project-1',
-    title: '穀類・いも類',
+    title: '穀類・豆類・いも類',
     description: 'project1',
     tag: '01',
     assets: ['icon_pajamas.svg'] // ◀ これを追記するとアイコンもオフライン保存されます
   },
   {
     id: 'project-2',
-    title: '種実類',
+    title: '種実類・野菜類',
     description: 'project2',
     tag: '02',
     assets: []
   },
   {
     id: 'project-3',
-    title: 'きのこ類',
+    title: '果実・きのこ・藻類',
     description: 'project3',
     tag: '03',
     assets: []
