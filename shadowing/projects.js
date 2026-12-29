@@ -6,7 +6,7 @@ const PROJECTS = [
   {
     id: 'project-1',
     title: 'Project 1',
-    description: 'シャドーイング練習 1',
+    description: '親しい友人との会話（有美）',
     tag: '01',
     // このフォルダ内でオフライン保存したいファイル（index.htmlは自動なので不要）
     assets: [
@@ -17,10 +17,19 @@ const PROJECTS = [
   {
     id: 'project-2',
     title: 'Project 2',
-    description: 'シャドーイング練習 2',
+    description: '親しい友人との近況報告',
     tag: '02',
     assets: [
       'icon.svg'
     ]
-  }
+  },
+  {
+    id: 'project-3',
+    title: 'Project 3',
+    description: '来年の春の海外渡航',
+    tag: '03',
+    assets: [ ]
+  },
+
+  
 ];
